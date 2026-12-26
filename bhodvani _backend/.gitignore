@@ -4,6 +4,19 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+,env
+
+# build output
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# frontend
+node_modules/
+dist/
 ### STS ###
 .apt_generated
 .classpath
@@ -16,7 +29,6 @@ target/
 ### IntelliJ IDEA ###
 .idea
 *.iws
-*.iml
 *.ipr
 
 ### NetBeans ###
@@ -31,3 +43,4 @@ build/
 
 ### VS Code ###
 .vscode/
+

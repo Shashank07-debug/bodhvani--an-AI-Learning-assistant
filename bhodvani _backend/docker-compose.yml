@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:17
+    container_name: bodhvani-db
+    environment:
+      POSTGRES_DB: bodhvani
+      POSTGRES_USER: bodhvani
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-bodhvani_local}
+    ports:
+      - "127.0.0.1:15434:5432"
+    volumes:
+      - bodhvani-data:/var/lib/postgresql/data
+
+volumes:
+  bodhvani-data:

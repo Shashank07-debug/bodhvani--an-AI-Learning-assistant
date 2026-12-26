@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: bodhvani
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:15434/bodhvani}
+    username: ${DB_USER:bodhvani}
+    password: ${DB_PASSWORD:bodhvani_local}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+server:
+  port: 8089
+app:
+  frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
+sarvam:
+  api-key: ${SARVAM_API_KEY:}
+  base-url: https://api.sarvam.ai
+  mock: ${SARVAM_MOCK:true}
+  chat-model: sarvam-105b

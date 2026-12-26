@@ -1,0 +1,23 @@
+package com.bhodvani.backend.sarvam.service;
+
+import com.bhodvani.backend.config.SarvamProperties;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+
+@Service
+@ConditionalOnProperty(name = "sarvam.mock", havingValue = "true", matchIfMissing = true)
+public class MockSarvamChatClient extends SarvamChatClient {
+
+    public MockSarvamChatClient(RestClient sarvamRestClient, SarvamProperties props) {
+        super(sarvamRestClient, props);
+    }
+
+    @Override
+    public String complete(String systemPrompt, String userPrompt) {
+        return """
+                {"concepts":["Force","Mass","Gravity"],
+                 "openingQuestion":"What do you already know about gravity?"}
+                """;
+    }
+}
