@@ -3,6 +3,7 @@ package com.bhodvani.backend.interview.service;
 import com.bhodvani.backend.sarvam.service.SarvamChatClient;
 import com.bhodvani.backend.sarvam.service.SarvamChatClient.AiException;
 import java.util.List;
+import java.util.function.Predicate;
 import org.springframework.stereotype.Service;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
@@ -11,6 +12,9 @@ import tools.jackson.databind.ObjectMapper;
 public class InterviewOrchestrator {
 
     public record Plan(List<String> concepts, String openingQuestion) {
+    }
+
+    public record Reply(String feedback, String action, String question, String concept) {
     }
 
     private final SarvamChatClient chatClient;
@@ -25,26 +29,17 @@ public class InterviewOrchestrator {
     }
 
     public Plan createPlan(String topic, String notes, String language, String level) {
-        for (int attempt = 0; attempt < 2; attempt++) {
-            String reply = chatClient.complete(
-                    prompts.planSystemPrompt(language, level),
-                    prompts.planUserPrompt(topic, notes));
-            int start = reply.indexOf('{');
-            int end = reply.lastIndexOf('}');
-            if (start < 0 || end < start) {
-                continue;
-            }
-            try {
-                Plan plan = readPlan(reply.substring(start, end + 1));
-                if (plan.concepts() != null && !plan.concepts().isEmpty()
-                        && plan.openingQuestion() != null) {
-                    return plan;
-                }
-            } catch (JacksonException e) {
-                // invalid JSON: try once more
-            }
-        }
-        throw new AiException("Could not create a plan", true);
+        return ask(prompts.planSystemPrompt(language, level),
+                prompts.planUserPrompt(topic, notes), Plan.class,
+                p -> p.concepts() != null && !p.concepts().isEmpty()
+                        && p.openingQuestion() != null);
+    }
+
+    public Reply evaluate(String language, String level, String context) {
+        return ask(prompts.turnSystemPrompt(language, level), context, Reply.class,
+                r -> r.feedback() != null && r.action() != null
+                        && List.of("HINT", "NEXT", "FINISH").contains(r.action())
+                        && (r.action().equals("FINISH") || r.question() != null));
     }
 
     public Plan readPlan(String json) {
@@ -53,5 +48,25 @@ public class InterviewOrchestrator {
 
     public String writePlan(Plan plan) {
         return mapper.writeValueAsString(plan);
+    }
+
+    private <T> T ask(String system, String user, Class<T> type, Predicate<T> valid) {
+        for (int attempt = 0; attempt < 2; attempt++) {
+            String reply = chatClient.complete(system, user);
+            int start = reply.indexOf('{');
+            int end = reply.lastIndexOf('}');
+            if (start < 0 || end < start) {
+                continue;
+            }
+            try {
+                T result = mapper.readValue(reply.substring(start, end + 1), type);
+                if (valid.test(result)) {
+                    return result;
+                }
+            } catch (JacksonException e) {
+                // invalid JSON: try once more
+            }
+        }
+        throw new AiException("Sarvam returned an unusable reply", true);
     }
 }

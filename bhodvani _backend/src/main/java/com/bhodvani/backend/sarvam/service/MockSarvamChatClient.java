@@ -15,9 +15,15 @@ public class MockSarvamChatClient extends SarvamChatClient {
 
     @Override
     public String complete(String systemPrompt, String userPrompt) {
+        if (systemPrompt.contains("planning an interview")) {
+            return """
+                    {"concepts":["Force","Mass","Gravity"],
+                     "openingQuestion":"What do you already know about gravity?"}
+                    """;
+        }
         return """
-                {"concepts":["Force","Mass","Gravity"],
-                 "openingQuestion":"What do you already know about gravity?"}
+                {"feedback":"Good start.","action":"NEXT",
+                 "question":"Why does mass matter?","concept":"Mass"}
                 """;
     }
 }

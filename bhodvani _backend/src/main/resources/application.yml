@@ -18,5 +18,5 @@ app:
 sarvam:
   api-key: ${SARVAM_API_KEY:}
   base-url: https://api.sarvam.ai
-  mock: ${SARVAM_MOCK:true}
+  mock: ${SARVAM_MOCK:false}
   chat-model: sarvam-105b
