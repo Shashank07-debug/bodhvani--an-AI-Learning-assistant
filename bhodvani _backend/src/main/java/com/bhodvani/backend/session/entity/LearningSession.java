@@ -54,4 +54,5 @@ public class LearningSession {
         this.status = "COMPLETED";
         this.completedAt = Instant.now();
     }
+    public Instant getCompletedAt() { return completedAt; }
 }

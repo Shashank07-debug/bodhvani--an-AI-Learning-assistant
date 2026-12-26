@@ -6,6 +6,9 @@ import com.bhodvani.backend.session.dto.CreateSessionRequest;
 import com.bhodvani.backend.session.dto.SessionResponse;
 import com.bhodvani.backend.session.entity.LearningSession;
 import com.bhodvani.backend.session.repository.SessionRepository;
+
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
@@ -31,6 +34,11 @@ public class SessionService {
         var session = new LearningSession(userId, request.topic(), request.notes(),
                 request.language(), request.level(), request.maxTurns(),
                 orchestrator.writePlan(plan));
+        var today = LocalDate.now(ZoneId.of("Asia/Kolkata"));
+        var startOfDay = today.atStartOfDay(ZoneId.of("Asia/Kolkata")).toInstant();
+        if (repository.countByUserIdAndCreatedAtAfter(userId, startOfDay) >= 20) {
+            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS);
+        }
         return toResponse(repository.save(session));
     }
 
