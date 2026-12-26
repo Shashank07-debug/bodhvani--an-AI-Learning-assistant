@@ -11,6 +11,10 @@ spring:
     open-in-view: false
     hibernate:
       ddl-auto: validate
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
 server:
   port: 8089
 app:
@@ -20,3 +24,6 @@ sarvam:
   base-url: https://api.sarvam.ai
   mock: ${SARVAM_MOCK:false}
   chat-model: sarvam-105b
+  stt-model: saaras:v4
+  tts-model: bulbul:v4-flash
+  tts-speaker: simran_en_customer
