@@ -28,6 +28,12 @@ public class MockSarvamChatClient extends SarvamChatClient {
                      "recallQuestions":["What is gravity?"],"nextTopic":"Orbits"}
                     """;
         }
+        if (systemPrompt.contains("study helper")) {
+            return """
+                    {"explanation":"Gravity attracts masses.",
+                     "diagram":"flowchart LR; A[\\"Mass\\"] --> B[\\"Gravity\\"]"}
+                    """;
+        }
         return """
                 {"feedback":"Good start.","action":"NEXT",
                  "question":"Why does mass matter?","concept":"Mass"}

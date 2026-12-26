@@ -3,6 +3,7 @@ package com.bhodvani.backend.interview.service;
 import com.bhodvani.backend.report.dto.ReportResponse;
 import com.bhodvani.backend.sarvam.service.SarvamChatClient;
 import com.bhodvani.backend.sarvam.service.SarvamChatClient.AiException;
+import com.bhodvani.backend.interview.dto.ExplainResponse;
 import java.util.List;
 import java.util.function.Predicate;
 import org.springframework.stereotype.Service;
@@ -74,6 +75,10 @@ public class InterviewOrchestrator {
                         List<String> recallQuestions, String nextTopic) {
     }
 
+    public ExplainResponse explain(String language, String context) {
+        return ask(prompts.explainSystemPrompt(language), context, ExplainResponse.class,
+                r -> r.explanation() != null);
+    }
     public Draft report(String language, String context) {
         return ask(prompts.reportSystemPrompt(language), context, Draft.class,
                 d -> d.concepts() != null && d.recallQuestions() != null);
