@@ -1,5 +1,6 @@
 package com.bhodvani.backend.interview.service;
 
+import com.bhodvani.backend.report.dto.ReportResponse;
 import com.bhodvani.backend.sarvam.service.SarvamChatClient;
 import com.bhodvani.backend.sarvam.service.SarvamChatClient.AiException;
 import java.util.List;
@@ -68,5 +69,13 @@ public class InterviewOrchestrator {
             }
         }
         throw new AiException("Sarvam returned an unusable reply", true);
+    }
+    public record Draft(List<ReportResponse.Concept> concepts,
+                        List<String> recallQuestions, String nextTopic) {
+    }
+
+    public Draft report(String language, String context) {
+        return ask(prompts.reportSystemPrompt(language), context, Draft.class,
+                d -> d.concepts() != null && d.recallQuestions() != null);
     }
 }

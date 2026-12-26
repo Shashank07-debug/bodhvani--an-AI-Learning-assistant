@@ -50,4 +50,8 @@ public class LearningSession {
     public String getPlan() { return plan; }
     public String getStatus() { return status; }
     public Instant getCreatedAt() { return createdAt; }
+    public void complete() {
+        this.status = "COMPLETED";
+        this.completedAt = Instant.now();
+    }
 }

@@ -21,6 +21,13 @@ public class MockSarvamChatClient extends SarvamChatClient {
                      "openingQuestion":"What do you already know about gravity?"}
                     """;
         }
+        if (systemPrompt.contains("You assess")) {
+            return """
+                    {"concepts":[{"name":"Gravity","state":"TAKING_SHAPE",
+                      "evidence":"Gravity pulls things down"}],
+                     "recallQuestions":["What is gravity?"],"nextTopic":"Orbits"}
+                    """;
+        }
         return """
                 {"feedback":"Good start.","action":"NEXT",
                  "question":"Why does mass matter?","concept":"Mass"}
