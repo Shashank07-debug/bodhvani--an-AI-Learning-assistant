@@ -39,7 +39,7 @@ public class SarvamChatClient {
     public String complete(String systemPrompt, String userPrompt) {
         var request = new ChatRequest(props.chatModel(), List.of(
                 new ChatRequest.Message("system", systemPrompt),
-                new ChatRequest.Message("user", userPrompt)), 2000, "low");
+                new ChatRequest.Message("user", userPrompt)), 4000, null);
         try {
             return send(request);
         } catch (RestClientResponseException e) {

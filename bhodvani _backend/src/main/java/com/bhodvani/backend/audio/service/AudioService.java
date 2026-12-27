@@ -1,5 +1,6 @@
 package com.bhodvani.backend.audio.service;
 
+import com.bhodvani.backend.audio.dto.SpeakRequest;
 import com.bhodvani.backend.interview.service.InterviewOrchestrator;
 import com.bhodvani.backend.sarvam.dto.TranscriptResponse;
 import com.bhodvani.backend.sarvam.service.SarvamSttClient;
@@ -75,6 +76,20 @@ public class AudioService {
             cache.put(key, audio);
         }
         return audio;
+    }
+
+    public byte[] speakStyled(String userId, UUID sessionId, SpeakRequest request) {
+        String language = find(userId, sessionId).getLanguage();
+        boolean hindi = language.equals("hi-IN");
+        String speaker = switch (request.style()) {
+            case "STORY" -> hindi ? "shubh_hi_stories_mixed" : "chandrika_en_stories";
+            case "KIDS" -> hindi ? "chhavi_hi_kids" : "nupur_en_kids";
+            default -> hindi ? "ritu_hi_edtech" : "payal_en_edtech";
+        };
+        UUID key = UUID.nameUUIDFromBytes((language + speaker + request.text()).getBytes());
+        if (cache.size() >= 200) cache.clear();
+        return cache.computeIfAbsent(key,
+                k -> tts.speak(request.text(), language, speaker));
     }
 
     private LearningSession find(String userId, UUID sessionId) {

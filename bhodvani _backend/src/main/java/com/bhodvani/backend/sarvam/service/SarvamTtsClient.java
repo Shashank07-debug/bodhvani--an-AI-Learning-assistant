@@ -25,6 +25,9 @@ public class SarvamTtsClient {
     }
 
     public byte[] speak(String text, String language) {
+        return speak(text, language, props.ttsSpeaker());
+    }
+    public byte[] speak(String text, String language, String speaker) {
         if (props.mock()) {
             return new byte[0];
         }
