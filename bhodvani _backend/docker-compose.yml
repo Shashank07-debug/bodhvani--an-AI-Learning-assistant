@@ -10,6 +10,10 @@ services:
       - "127.0.0.1:15434:5432"
     volumes:
       - bodhvani-data:/var/lib/postgresql/data
-
+  mail:
+    image: axllent/mailpit
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
 volumes:
   bodhvani-data:
