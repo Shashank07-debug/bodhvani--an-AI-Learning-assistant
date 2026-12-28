@@ -1,3 +1,23 @@
+spring:
+  application:
+    name: bodhvani
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:15434/bodhvani}
+    username: ${DB_USER:bodhvani}
+    password: ${DB_PASSWORD:bodhvani_local}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  mail:
+    host: localhost
+    port: 1025
 server:
   port: ${PORT:8089}
 app:
@@ -6,3 +26,11 @@ app:
   google-client-id: ${GOOGLE_CLIENT_ID:}
   review-intervals: ${REVIEW_INTERVALS:1,3,7}
   otp-enabled: ${OTP_ENABLED:true}
+sarvam:
+  api-key: ${SARVAM_API_KEY:}
+  base-url: https://api.sarvam.ai
+  mock: ${SARVAM_MOCK:false}
+  chat-model: sarvam-105b
+  stt-model: saaras:v4
+  tts-model: bulbul:v4-flash
+  tts-speaker: simran_en_customer
