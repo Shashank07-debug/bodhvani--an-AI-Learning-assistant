@@ -4,6 +4,7 @@ import com.bhodvani.backend.progress.dto.ProgressResponse;
 import com.bhodvani.backend.progress.dto.ProgressResponse.Badge;
 import com.bhodvani.backend.report.dto.ReportResponse;
 import com.bhodvani.backend.report.repository.ReportRepository;
+import com.bhodvani.backend.review.repository.ReviewRepository;
 import com.bhodvani.backend.session.repository.SessionRepository;
 import com.bhodvani.backend.turn.repository.TurnRepository;
 import java.time.LocalDate;
@@ -24,13 +25,15 @@ public class ProgressService {
     private final TurnRepository turns;
     private final ReportRepository reports;
     private final ObjectMapper mapper;
+    private final ReviewRepository reviewRepository;
 
     public ProgressService(SessionRepository sessions, TurnRepository turns,
-                           ReportRepository reports, ObjectMapper mapper) {
+                           ReportRepository reports, ObjectMapper mapper, ReviewRepository reviewRepository) {
         this.sessions = sessions;
         this.turns = turns;
         this.reports = reports;
         this.mapper = mapper;
+        this.reviewRepository = reviewRepository;
     }
 
     public ProgressResponse get(String userId) {
@@ -55,6 +58,13 @@ public class ProgressService {
             completed++;
             xp += 30;
             days.add(LocalDate.ofInstant(session.getCompletedAt(), ZONE));
+            for (var review : reviewRepository
+                    .findBySessionIdOrderByReviewedAt(session.getId())) {
+                days.add(LocalDate.ofInstant(review.getReviewedAt(), ZONE));
+                if (review.isPassed()) {
+                    xp += 20;
+                }
+            }
             topics.add(session.getTopic().trim().toLowerCase());
             languages.add(session.getLanguage());
 

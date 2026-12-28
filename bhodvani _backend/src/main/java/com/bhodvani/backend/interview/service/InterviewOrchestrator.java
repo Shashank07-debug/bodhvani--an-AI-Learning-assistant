@@ -1,6 +1,7 @@
 package com.bhodvani.backend.interview.service;
 
 import com.bhodvani.backend.report.dto.ReportResponse;
+import com.bhodvani.backend.review.dto.ReviewDtos;
 import com.bhodvani.backend.sarvam.service.SarvamChatClient;
 import com.bhodvani.backend.sarvam.service.SarvamChatClient.AiException;
 import com.bhodvani.backend.interview.dto.ExplainResponse;
@@ -81,6 +82,18 @@ public class InterviewOrchestrator {
     }
     public record Draft(List<ReportResponse.Concept> concepts,
                         List<String> recallQuestions, String nextTopic) {
+    }
+    public record Grade(Boolean correct, String feedback) {
+    }
+
+    public ReviewDtos.QuestionResponse reviewQuestion(String language, String context) {
+        return ask(prompts.reviewQuestionPrompt(language), context,
+                ReviewDtos.QuestionResponse.class, r -> r.question() != null);
+    }
+
+    public Grade gradeReview(String language, String context) {
+        return ask(prompts.reviewGradePrompt(language), context, Grade.class,
+                g -> g.correct() != null && g.feedback() != null);
     }
 
     public ExplainResponse explain(String language, String context) {
