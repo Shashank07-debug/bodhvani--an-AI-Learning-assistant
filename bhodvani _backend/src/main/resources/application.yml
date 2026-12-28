@@ -19,7 +19,8 @@ spring:
     host: localhost
     port: 1025
 server:
-  port: 8089
+  port: ${PORT:8089}
+  otp-enabled: ${OTP_ENABLED:true}
 app:
   frontend-origin: ${FRONTEND_ORIGIN:http://localhost:5173}
   jwt-secret: ${JWT_SECRET}
