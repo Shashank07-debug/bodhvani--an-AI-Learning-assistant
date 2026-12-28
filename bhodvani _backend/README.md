@@ -1,60 +1,47 @@
-\<escape>\</escape>
+<!--
+  BODHVANI
+  Voice-first AI learning assistant
+  Documentation theme: Navy + Amber
+  Repository: Shashank07-debug/bodhvani--an-AI-Learning-assistant
 
-\<!--
-&#x20; BODHVANI
-&#x20; Voice-first AI learning assistant
-&#x20; Documentation theme: Navy + Amber
-&#x20; Repository: Shashank07-debug/bodhvani--an-AI-Learning-assistant
-
-&#x20; SVG assets referenced below are delivered separately:
-&#x20; docs/assets/bodhvani-wave.svg
-&#x20; docs/assets/learning-path.svg
-&#x20; docs/assets/architecture.svg
-&#x20; docs/assets/voice-languages.svg
-&#x20; docs/assets/footer.svg
+  SVG assets referenced below are delivered separately:
+  docs/assets/bodhvani-wave.svg
+  docs/assets/learning-path.svg
+  docs/assets/architecture.svg
+  docs/assets/voice-languages.svg
+  docs/assets/footer.svg
 \-->
 
-\<div align="center">
+<div align="center">
 
-\<img src="[https://capsule-render.vercel.app/api?type=waving&height=240&color=0:0B1120,45:17243A,100:26364C&text=BODHVANI&fontColor=F5B942&fontSize=64&fontAlignY=38&desc=Understand%20it.%20Explain%20it.%20Remember%20it.&descAlignY=59&descSize=17&animation=fadeIn](https://capsule-render.vercel.app/api?type=waving\&height=240\&color=0:0B1120,45:17243A,100:26364C\&text=BODHVANI\&fontColor=F5B942\&fontSize=64\&fontAlignY=38\&desc=Understand%20it.%20Explain%20it.%20Remember%20it.\&descAlignY=59\&descSize=17\&animation=fadeIn)" width="100%" alt="Bodhvani — Understand it, explain it, remember it"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&height=240&color=0:0B1120,45:17243A,100:26364C&text=BODHVANI&fontColor=F5B942&fontSize=64&fontAlignY=38&desc=Understand%20it.%20Explain%20it.%20Remember%20it.&descAlignY=59&descSize=17&animation=fadeIn" width="100%" alt="Bodhvani — Understand it, explain it, remember it"/>
 
-\<br/>
+<br/>
 
-\<img src="docs/assets/bodhvani-wave.svg" width="88%" alt="Bodhvani animated voice waveform"/>
+<img src="docs/assets/bodhvani-wave.svg" width="88%" alt="Bodhvani animated voice waveform"/>
 
-\<br/>
+<br/>
 
-\<a href="[https://github.com/Shashank07-debug/bodhvani--an-AI-Learning-assistant](https://github.com/Shashank07-debug/bodhvani--an-AI-Learning-assistant)">
-&#x20; \<img src="[https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=3200&pause=1000&color=F5B942&center=true&vCenter=true&width=700&lines=Learning+is+not+memorising.;Learning+is+understanding.;Speak.+Think.+Explain.+Remember](https://readme-typing-svg.demolab.com?font=JetBrains+Mono\&weight=600\&size=19\&duration=3200\&pause=1000\&color=F5B942\&center=true\&vCenter=true\&width=700\&lines=Learning+is+not+memorising.;Learning+is+understanding.;Speak.+Think.+Explain.+Remember)." alt="Bodhvani tagline animation"/>
-\</a>
+<a href="https://github.com/Shashank07-debug/bodhvani--an-AI-Learning-assistant">
+  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=19&duration=3200&pause=1000&color=F5B942&center=true&vCenter=true&width=700&lines=Learning+is+not+memorising.;Learning+is+understanding.;Speak.+Think.+Explain.+Remember." alt="Bodhvani tagline animation"/>
+</a>
 
-\<br/>
+<br/>
 
 **A voice-first AI learning assistant powered by Socratic conversation.**
 
 *Built to help learners understand concepts by explaining them in their own words, not by memorising generated answers.*
 
-\<br/>
+<br/>
 
 
+<br/>
 
+**Live backend:** https://bodhvani.duckdns.org
 
+**Health endpoint:** https://bodhvani.duckdns.org/api/health
 
-\
-
-
-
-
-\
-
-
-\<br/>
-
-**Live backend:** [https://bodhvani.duckdns.org](https://bodhvani.duckdns.org)
-
-**Health endpoint:** [https://bodhvani.duckdns.org/api/health](https://bodhvani.duckdns.org/api/health)
-
-\</div>
+</div>
 
 ---
 
@@ -117,15 +104,15 @@ It asks questions, listens to answers, identifies gaps in understanding, provide
 
 The backend uses Java 21, Spring Boot 4, PostgreSQL and Sarvam AI to support multilingual conversations, speech processing, document understanding, codebase analysis and learning progress.
 
-\<div align="center">
+<div align="center">
 
-\<img src="docs/assets/learning-path.svg" width="90%" alt="Bodhvani learning journey illustration"/>
+<img src="docs/assets/learning-path.svg" width="90%" alt="Bodhvani learning journey illustration"/>
 
 **The learning cycle**
 
 `Understand → Explain → Question → Improve → Recall`
 
-\</div>
+</div>
 
 ## 02. The problem
 
@@ -337,7 +324,7 @@ A learner can change the language during an active session using the language en
 
 The change is rejected after the session is no longer active.
 
-\<img src="docs/assets/voice-languages.svg" width="100%" alt="Bodhvani multilingual voice support illustration"/>
+<img src="docs/assets/voice-languages.svg" width="100%" alt="Bodhvani multilingual voice support illustration"/>
 
 ## 6.4 Voice input
 
@@ -2572,7 +2559,7 @@ An Elastic IP can incur charges depending on AWS's current public IPv4 pricing a
 
 Open:
 
-[https://www.duckdns.org](https://www.duckdns.org)
+https://www.duckdns.org
 
 Create or select the domain:
 
@@ -2632,7 +2619,7 @@ The deployment requires Docker Compose v2.
 
 If your installation uses the Docker repository, follow the official instructions at:
 
-[https://docs.docker.com/engine/install/ubuntu/](https://docs.docker.com/engine/install/ubuntu/)
+https://docs.docker.com/engine/install/ubuntu/
 
 ## 17.7 Configure swap
 
@@ -2984,11 +2971,11 @@ DuckDNS provides dynamic DNS, but it does not make AWS infrastructure or AI API 
 
 Use the AWS Pricing Calculator:
 
-[https://calculator.aws/](https://calculator.aws/)
+https://calculator.aws/
 
 For Sarvam usage and model pricing, consult:
 
-[https://www.sarvam.ai/](https://www.sarvam.ai/)
+https://www.sarvam.ai/
 
 No fixed monthly cost is claimed here because the required usage and current regional pricing can change.
 
@@ -3355,36 +3342,36 @@ Do not include secrets, user data or production credentials in commits.
 
 # 23. Author
 
-\<div align="center">
+<div align="center">
 
-\<img src="[https://capsule-render.vercel.app/api?type=rect&height=110&color=0:101827,100:26364C&text=Built%20with%20curiosity.&fontColor=F5B942&fontSize=27&fontAlignY=52](https://capsule-render.vercel.app/api?type=rect\&height=110\&color=0:101827,100:26364C\&text=Built%20with%20curiosity.\&fontColor=F5B942\&fontSize=27\&fontAlignY=52)" width="100%" alt="Built with curiosity"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&height=110&color=0:101827,100:26364C&text=Built%20with%20curiosity.&fontColor=F5B942&fontSize=27&fontAlignY=52" width="100%" alt="Built with curiosity"/>
 
 ### Shashank
 
 **Software Engineer | Java | Backend Engineering | AI**
 
-\<a href="[https://github.com/Shashank07-debug](https://github.com/Shashank07-debug)">   \<img src="[https://img.shields.io/badge/GitHub-Shashank07--debug-181717?style=for-the-badge&logo=github&logoColor=white](https://img.shields.io/badge/GitHub-Shashank07--debug-181717?style=for-the-badge\&logo=github\&logoColor=white)" alt="GitHub profile"/> \</a>
+<a href="https://github.com/Shashank07-debug">   <img src="https://img.shields.io/badge/GitHub-Shashank07--debug-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile"/> </a>
 
-\<a href="[https://github.com/Shashank07-debug/bodhvani--an-AI-Learning-assistant](https://github.com/Shashank07-debug/bodhvani--an-AI-Learning-assistant)">   \<img src="[https://img.shields.io/badge/Explore-Bodhvani-F5B942?style=for-the-badge&logo=github&logoColor=101827](https://img.shields.io/badge/Explore-Bodhvani-F5B942?style=for-the-badge\&logo=github\&logoColor=101827)" alt="Explore Bodhvani"/> \</a>
+<a href="https://github.com/Shashank07-debug/bodhvani--an-AI-Learning-assistant">   <img src="https://img.shields.io/badge/Explore-Bodhvani-F5B942?style=for-the-badge&logo=github&logoColor=101827" alt="Explore Bodhvani"/> </a>
 
-\<br/>
+<br/>
 
 *The goal is not to give learners more answers.*
 
 *It is to help them discover how much they truly understand.*
 
-\<br/>
+<br/>
 
-\<img src="docs/assets/footer.svg" width="100%" alt="Bodhvani animated closing artwork"/>
+<img src="docs/assets/footer.svg" width="100%" alt="Bodhvani animated closing artwork"/>
 
 **BODHVANI — Learn by understanding. Remember by explaining.**
 
-\</div>
+</div>
 
 ---
 
-\<div align="center">
+<div align="center">
 
-\<sub>Built for the Sarvam AI hackathon. Backend implementation and deployment documentation reflect the repository inspected for this README.\</sub>
+<sub>Built for the Sarvam AI hackathon. Backend implementation and deployment documentation reflect the repository inspected for this README.</sub>
 
-\</div>
+</div>
