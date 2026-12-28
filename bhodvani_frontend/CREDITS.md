@@ -1,30 +1,21 @@
-# Credits & UI Library Audit
+# Credits & Component Sources
 
-Only components we actively use are copied in and restyled to Bodhvani's CSS tokens.
+Only components actively used are kept and styled to Bodhvani's flat notebook tokens.
 
-## Installed & Used (Phase 1)
+## Dependencies & Primitives
 
-| Library | Role | License | Status |
-|---|---|---|---|
-| **Hallmark** (`nutlope/hallmark`) | Design floor & anti-slop audit rules | Open-source (reference ruleset) | Rules audited manually in every phase (not run as a global install to respect `frontend/` boundary) |
-| **shadcn/ui** (`@radix-ui/*`, `cva`, `clsx`, `tailwind-merge`) | Single base for buttons, inputs, textareas, tabs, dialogs, sheets, switches, badges | MIT | Installed & configured via `components.json` |
-| **Animate UI** (`animate-ui.com` patterns) | Animated tab indicator, dialog, sheet, and tooltip transitions powered by `motion` | MIT | Restyled Motion-wrapped Radix primitives in `src/components/ui/` |
-| **lucide-react** | Consistent UI iconography | ISC | Installed |
-| **motion** | Screen and component transitions | MIT | Installed |
-| **anime.js v4** | XP counting, badge unlocks, SVG path drawing, staggered rewards | MIT | Installed (used heavily in Phases 4–6) |
+| Library | Role | License |
+|---|---|---|
+| **shadcn/ui patterns** (`@radix-ui/react-dialog`, `react-label`, `react-slot`, `react-switch`, `react-tabs`, `cva`, `clsx`, `tailwind-merge`) | Accessible UI primitives in `src/components/ui/` | MIT |
+| **lucide-react** | Crisp thin-stroke UI icons | ISC |
+| **motion** | Subtle underline tab & transition support (`reducedMotion="user"`) | MIT |
+| **anime.js v4** | Reserved for Phase 5 report reveal & counting | MIT |
+| **@tanstack/react-query**, **zustand**, **zod**, **react-router-dom** | State, validation, routing, server cache | MIT |
 
-## Checked & Deferred to Later Phases
+## Typography
 
-| Library | Planned Role | License | Notes |
-|---|---|---|---|
-| **Vengeance UI** (`vengenceui.com`) | Landing showpiece effect (Phase 2) | MIT | Install individual JSON components via `npx shadcn@latest add` in Phase 2 |
-| **UILora** (`uilora.com`) | Reward / hero moments (Phase 5) | Freemium (free web components permitted) | Will check specific free web components in Phase 5; skip any Pro-gated items |
-| **Forge UI** (`forgeui.in`) | Dev-only OTP input & notification styles (Phase 2) | Freemium copy-paste (personal/commercial ok, no redistribution as library) | Will adapt free OTP/notification patterns in Phase 2 |
-| **Uiverse** (`uiverse.io`) | Loader, toggle, and mic button CSS (Phase 4) | MIT (per-snippet check before copy) | Will rewrite selected snippets strictly to our tokens |
-| **21st.dev** | Reference for complex components | Varies per snippet | Check per component if needed |
-| **Astryx** (`@astryxdesign/core`) | Fallback accessible primitive only | — | Not needed yet; avoided to prevent a second design system |
+- **Anek** variable font family by **Ek Type** (Google Fonts, SIL Open Font License 1.1) — unified type across Latin (`en-IN`), Devanagari (`hi-IN`, `mr-IN`), Bangla (`bn-IN`), Tamil (`ta-IN`), Telugu (`te-IN`), Kannada (`kn-IN`), Malayalam (`ml-IN`), Gujarati (`gu-IN`), Gurmukhi (`pa-IN`), and Odia (`od-IN`). Loaded on demand per selected language.
 
-## Typography & Fonts
-
-- **Baloo 2** — Google Fonts (SIL Open Font License 1.1) — display headings
-- **Noto Sans** & on-demand **Noto Sans Devanagari / Bengali / Tamil / Telugu / Kannada / Malayalam / Gujarati / Gurmukhi / Oriya** — Google Fonts (SIL Open Font License 1.1)
+## Removed in Phase 1 Redesign
+- Previous night-sky assets (`StarGlyph.tsx`, `TutorOrb.tsx`, `StylePreviewPage.tsx`) removed after baseline commit `1d9f434`.
+- `Baloo 2` and `Noto Sans` replaced by the unified `Anek` variable family.

@@ -8,7 +8,7 @@ export const Input = React.forwardRef<
   <input
     type={type}
     className={cn(
-      "btn-transition flex min-h-11 w-full rounded-xl border border-border-strong bg-surface-sunken px-3.5 py-2.5 text-base text-fg placeholder:text-fg-subtle disabled:cursor-not-allowed disabled:opacity-50",
+      "ui-transition flex min-h-11 w-full rounded-lg border border-rule-strong bg-bg px-3.5 py-2 text-base text-fg placeholder:text-fg-muted disabled:cursor-not-allowed disabled:opacity-50",
       className,
     )}
     ref={ref}

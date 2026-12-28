@@ -1,33 +1,26 @@
 import * as React from "react";
 import * as TabsPrimitive from "@radix-ui/react-tabs";
-import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 
 interface TabsContextValue {
   value: string;
-  layoutId: string;
 }
 
 const TabsContext = React.createContext<TabsContextValue>({
   value: "",
-  layoutId: "tabs-indicator",
 });
 
 export interface TabsProps
-  extends React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root> {
-  layoutId?: string;
-}
+  extends React.ComponentPropsWithoutRef<typeof TabsPrimitive.Root> {}
 
 export function Tabs({
   value: controlledValue,
   defaultValue = "",
   onValueChange,
-  layoutId,
   children,
   className,
   ...props
 }: TabsProps) {
-  const autoId = React.useId();
   const [uncontrolled, setUncontrolled] = React.useState(defaultValue);
   const current = controlledValue ?? uncontrolled;
 
@@ -37,7 +30,7 @@ export function Tabs({
   };
 
   return (
-    <TabsContext.Provider value={{ value: current, layoutId: layoutId ?? autoId }}>
+    <TabsContext.Provider value={{ value: current }}>
       <TabsPrimitive.Root
         value={current}
         onValueChange={handleChange}
@@ -57,7 +50,7 @@ export const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "inline-flex min-h-12 w-full items-center gap-1 rounded-2xl border border-border bg-surface-sunken p-1 sm:w-auto",
+      "inline-flex w-full items-center gap-1 rounded-2xl border-2 border-[var(--g-border)] bg-[var(--g-surface-muted)] p-1 sm:w-auto",
       className,
     )}
     {...props}
@@ -76,21 +69,15 @@ export const TabsTrigger = React.forwardRef<
       ref={ref}
       value={value}
       className={cn(
-        "relative flex min-h-11 flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-xl px-2 text-xs font-medium transition-colors sm:flex-initial sm:px-4 sm:text-sm",
-        isActive ? "text-fg" : "text-fg-muted hover:text-fg",
+        "ui-transition flex min-h-11 flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-xl px-4 text-sm font-bold sm:flex-initial",
+        isActive
+          ? "border-2 border-[var(--g-border)] bg-[var(--g-surface)] text-[var(--g-ink)]"
+          : "border-2 border-transparent text-[var(--g-ink-muted)] hover:text-[var(--g-ink)]",
         className,
       )}
       {...props}
     >
-      {isActive && (
-        <motion.span
-          layoutId={ctx.layoutId}
-          transition={{ type: "spring", stiffness: 420, damping: 34 }}
-          className="absolute inset-0 rounded-xl border border-border bg-surface shadow-sm"
-          aria-hidden="true"
-        />
-      )}
-      <span className="relative z-10">{children}</span>
+      {children}
     </TabsPrimitive.Trigger>
   );
 });
@@ -102,7 +89,7 @@ export const TabsContent = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <TabsPrimitive.Content
     ref={ref}
-    className={cn("mt-4 focus-visible:outline-offset-4", className)}
+    className={cn("mt-5 focus-visible:outline-offset-4", className)}
     {...props}
   />
 ));

@@ -9,16 +9,17 @@ export const Switch = React.forwardRef<
   <SwitchPrimitive.Root
     ref={ref}
     className={cn(
-      "peer relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full border border-border-strong bg-surface-sunken p-0.5 transition-colors before:absolute before:-inset-x-1 before:-inset-y-2 before:content-[''] data-[state=checked]:border-primary data-[state=checked]:bg-primary disabled:cursor-not-allowed disabled:opacity-50",
+      "peer relative inline-flex h-11 w-12 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-transparent disabled:cursor-not-allowed disabled:opacity-50",
       className,
     )}
     {...props}
   >
-    <SwitchPrimitive.Thumb
-      className={cn(
-        "pointer-events-none block h-5.5 w-5.5 rounded-full bg-fg shadow-sm transition-transform data-[state=checked]:translate-x-5 data-[state=checked]:bg-primary-fg data-[state=unchecked]:translate-x-0",
-      )}
-    />
+    <span
+      aria-hidden="true"
+      className="pointer-events-none flex h-7 w-12 items-center rounded-full border border-rule-strong bg-surface p-0.5 transition-colors [[data-state=checked]>&]:border-action [[data-state=checked]>&]:bg-action"
+    >
+      <SwitchPrimitive.Thumb className="pointer-events-none block h-5.5 w-5.5 rounded-full bg-fg-muted transition-transform data-[state=checked]:translate-x-5 data-[state=checked]:bg-action-fg data-[state=unchecked]:translate-x-0" />
+    </span>
   </SwitchPrimitive.Root>
 ));
 Switch.displayName = SwitchPrimitive.Root.displayName;

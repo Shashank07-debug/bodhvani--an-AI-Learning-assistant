@@ -3,19 +3,28 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * Hallmark Floor: labels and tags use the body face, a step smaller,
- * sentence case, untracked. Never all-caps eyebrows.
+ * Flat game badge — AA ink text on bright green, yellow, and coral fills.
  */
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium leading-tight",
+  "inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1 text-xs font-bold leading-tight",
   {
     variants: {
       variant: {
-        neutral: "border-border bg-surface-elevated text-fg-muted",
-        marigold: "border-primary/40 bg-primary-soft text-primary-text",
-        teal: "border-teal-border bg-teal-soft text-teal-text",
-        coral: "border-coral-border bg-coral-soft text-coral-text",
-        teach: "border-teach/40 bg-teach-soft text-teach",
+        neutral:
+          "border-[var(--g-border)] bg-[var(--g-surface-muted)] text-[var(--g-ink-muted)]",
+        blue: "border-[var(--g-blue)] bg-[var(--g-blue-soft)] text-[var(--g-blue-text)]",
+        green:
+          "border-[var(--g-green)] bg-[var(--g-green-soft)] text-[var(--g-green-text)]",
+        yellow:
+          "border-[var(--g-yellow)] bg-[var(--g-yellow-soft)] text-[var(--g-ink)]",
+        coral:
+          "border-[var(--g-coral)] bg-[var(--g-coral-soft)] text-[var(--g-coral-text)]",
+        solidGreen:
+          "border-[var(--g-green)] bg-[var(--g-green)] text-[var(--g-on-bright-fill)]",
+        solidYellow:
+          "border-[var(--g-yellow)] bg-[var(--g-yellow)] text-[var(--g-on-bright-fill)]",
+        solidCoral:
+          "border-[var(--g-coral)] bg-[var(--g-coral)] text-[var(--g-on-bright-fill)]",
       },
     },
     defaultVariants: {

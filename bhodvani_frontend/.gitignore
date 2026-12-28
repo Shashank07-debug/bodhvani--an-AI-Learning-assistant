@@ -33,3 +33,16 @@ pnpm-debug.log*
 # Test coverage / artifacts
 coverage
 screenshots
+
+# AI agent files
+.agents/
+.agent/
+.claude/
+.codex/
+.gemini/
+.cursor/
+skills/
+skills-lock.json
+AGENTS.md
+CLAUDE.md
+GEMINI.md

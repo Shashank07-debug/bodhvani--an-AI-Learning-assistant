@@ -1,13 +1,18 @@
 import * as React from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { MotionConfig } from "motion/react";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AppShell } from "@/components/layout/AppShell";
 import { ApiProvider } from "@/lib/api-context";
 import { applyLanguageFont } from "@/lib/languages";
-import { PhasePlaceholderPage } from "@/pages/PhasePlaceholderPage";
-import { StylePreviewPage } from "@/pages/StylePreviewPage";
+import { GameReadyPage } from "@/pages/GameReadyPage";
+import { SampleInterviewPage } from "@/pages/SampleInterviewPage";
 import { useAppStore } from "@/stores/app-store";
+
+const MockupsHubPage = import.meta.env.DEV
+  ? React.lazy(() =>
+      import("@/dev/mockups/MockupsHubPage").then((m) => ({ default: m.MockupsHubPage })),
+    )
+  : null;
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -17,7 +22,6 @@ const queryClient = new QueryClient({
       staleTime: 30_000,
     },
     mutations: {
-      // Never auto-retry mutations because AI calls cost credits.
       retry: false,
     },
   },
@@ -31,9 +35,9 @@ function ThemeAndScriptSync() {
     document.documentElement.setAttribute("data-theme", theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      const styles = getComputedStyle(document.documentElement);
-      const token = theme === "dark" ? "--sky-indigo" : "--paper";
-      const color = styles.getPropertyValue(token).trim();
+      const color = getComputedStyle(document.documentElement)
+        .getPropertyValue("--g-bg")
+        .trim();
       if (color) {
         metaTheme.setAttribute("content", color);
       }
@@ -49,71 +53,124 @@ function ThemeAndScriptSync() {
 
 export function App() {
   return (
-    <MotionConfig reducedMotion="user">
-      <QueryClientProvider client={queryClient}>
-        <ApiProvider>
-          <ThemeAndScriptSync />
-          <BrowserRouter>
-            <Routes>
-              <Route element={<AppShell />}>
-                <Route index element={<StylePreviewPage />} />
-                <Route
-                  path="/home"
-                  element={
-                    <PhasePlaceholderPage
-                      title="Home"
-                      phase="Coming in Phase 6"
-                      description="Streak flame, XP and level, due revisions, active session resume, and your personal constellation sky."
-                    />
-                  }
-                />
-                <Route
-                  path="/learn"
-                  element={
-                    <PhasePlaceholderPage
-                      title="New quest"
-                      phase="Coming in Phase 3"
-                      description="Start a new Tutor or Teach-it-back session from a topic, notes, or an uploaded PDF, DOCX, image, TXT, or MD file."
-                    />
-                  }
-                />
-                <Route
-                  path="/revise"
-                  element={
-                    <PhasePlaceholderPage
-                      title="Revise"
-                      phase="Coming in Phase 6"
-                      description="Spaced-repetition due cards with quick voice or text quizzes and mastery celebrations."
-                    />
-                  }
-                />
-                <Route
-                  path="/me"
-                  element={
-                    <PhasePlaceholderPage
-                      title="Me"
-                      phase="Coming in Phase 6"
-                      description="Badges with progress, your constellation portfolio, session history with delete confirmation, settings, and sign out."
-                    />
-                  }
-                />
-                <Route
-                  path="/code"
-                  element={
-                    <PhasePlaceholderPage
-                      title="Code explorer"
-                      phase="Coming in Phase 7"
-                      description="Explore public GitHub repositories, track job progress, read rendered docs, and download Markdown."
-                    />
-                  }
-                />
-                <Route path="*" element={<StylePreviewPage />} />
-              </Route>
-            </Routes>
-          </BrowserRouter>
-        </ApiProvider>
-      </QueryClientProvider>
-    </MotionConfig>
+    <QueryClientProvider client={queryClient}>
+      <ApiProvider>
+        <ThemeAndScriptSync />
+        <BrowserRouter>
+          <Routes>
+            {/* Focus interview layout — hides bottom nav & desktop rail */}
+            <Route path="/interview/sample" element={<SampleInterviewPage />} />
+
+            {/* Dev-only game mockups (completely tree-shaken in production builds) */}
+            {import.meta.env.DEV && MockupsHubPage && (
+              <Route
+                path="/dev/mockups"
+                element={
+                  <React.Suspense
+                    fallback={<p className="p-6 text-sm text-[var(--g-ink-muted)]">Loading…</p>}
+                  >
+                    <MockupsHubPage />
+                  </React.Suspense>
+                }
+              />
+            )}
+
+            {/* Main game shell routes (clean learner copy, zero dev labels, zero fake data) */}
+            <Route element={<AppShell />}>
+              <Route index element={<Navigate to="/home" replace />} />
+              <Route
+                path="/home"
+                element={
+                  <GameReadyPage
+                    title="Ready to learn?"
+                    description="Pick any topic, explain it aloud in your language, and build your learning path."
+                    mascotState="idle"
+                    showStarterPath
+                    primaryCtaLabel="Try a practice round"
+                    primaryCtaTo="/interview/sample"
+                    secondaryCtaLabel="Start a new path"
+                    secondaryCtaTo="/learn"
+                  />
+                }
+              />
+              <Route
+                path="/revise"
+                element={
+                  <GameReadyPage
+                    title="Revision"
+                    description="No concepts are due right now. Finish a topic to unlock spaced review quests."
+                    mascotState="thinking"
+                    primaryCtaLabel="Back to home"
+                    primaryCtaTo="/home"
+                    secondaryCtaLabel="Start a new path"
+                    secondaryCtaTo="/learn"
+                  />
+                }
+              />
+              <Route
+                path="/teach"
+                element={
+                  <GameReadyPage
+                    title="Teach it back"
+                    description="Flip the roles and explain a topic to Bodhvani in your own words."
+                    mascotState="teaching"
+                    primaryCtaLabel="Start a new path"
+                    primaryCtaTo="/learn"
+                    secondaryCtaLabel="Back to home"
+                    secondaryCtaTo="/home"
+                  />
+                }
+              />
+              <Route
+                path="/me"
+                element={
+                  <GameReadyPage
+                    title="Your profile"
+                    description="Sign in to track your streak, XP, badges, and completed topics."
+                    mascotState="celebrating"
+                    primaryCtaLabel="Back to home"
+                    primaryCtaTo="/home"
+                    secondaryCtaLabel="Try a practice round"
+                    secondaryCtaTo="/interview/sample"
+                  />
+                }
+              />
+              <Route
+                path="/learn"
+                element={
+                  <GameReadyPage
+                    title="Start a new path"
+                    description="Choose a topic, paste your notes, or upload study material to begin."
+                    mascotState="idle"
+                    primaryCtaLabel="Try a practice round"
+                    primaryCtaTo="/interview/sample"
+                    secondaryCtaLabel="Code explorer"
+                    secondaryCtaTo="/code"
+                  />
+                }
+              />
+              <Route
+                path="/code"
+                element={
+                  <GameReadyPage
+                    title="Code explorer"
+                    description="Explore a public GitHub repository with clear explanations in your language."
+                    mascotState="thinking"
+                    primaryCtaLabel="Start a new path"
+                    primaryCtaTo="/learn"
+                    secondaryCtaLabel="Back to home"
+                    secondaryCtaTo="/home"
+                  />
+                }
+              />
+            </Route>
+
+            <Route path="*" element={<Navigate to="/home" replace />} />
+          </Routes>
+        </BrowserRouter>
+      </ApiProvider>
+    </QueryClientProvider>
   );
 }
+
 export default App;
