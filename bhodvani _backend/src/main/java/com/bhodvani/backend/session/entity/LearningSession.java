@@ -55,4 +55,8 @@ public class LearningSession {
         this.completedAt = Instant.now();
     }
     public Instant getCompletedAt() { return completedAt; }
+    public void changeLanguage(String language) {
+        this.language = language;
+    }
+
 }

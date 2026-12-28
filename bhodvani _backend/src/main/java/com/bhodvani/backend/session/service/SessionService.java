@@ -55,6 +55,17 @@ public class SessionService {
         repository.delete(find(userId, id));
     }
 
+    public SessionResponse changeLanguage(String userId, UUID id, String language) {
+        if (Language.fromCode(language).isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
+        }
+        LearningSession session = find(userId, id);
+        if (!session.getStatus().equals("ACTIVE")) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT);
+        }
+        session.changeLanguage(language);
+        return toResponse(repository.save(session));
+    }
     private LearningSession find(String userId, UUID id) {
         return repository.findByIdAndUserId(id, userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
