@@ -14,6 +14,12 @@ const MockupsHubPage = import.meta.env.DEV
     )
   : null;
 
+const MotionLabPage = import.meta.env.DEV
+  ? React.lazy(() =>
+      import("@/dev/motion/MotionLabPage").then((m) => ({ default: m.MotionLabPage })),
+    )
+  : null;
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
@@ -70,6 +76,20 @@ export function App() {
                     fallback={<p className="p-6 text-sm text-[var(--g-ink-muted)]">Loading…</p>}
                   >
                     <MockupsHubPage />
+                  </React.Suspense>
+                }
+              />
+            )}
+
+            {/* Dev-only competitive arena motion lab (tree-shaken in production builds) */}
+            {import.meta.env.DEV && MotionLabPage && (
+              <Route
+                path="/dev/motion"
+                element={
+                  <React.Suspense
+                    fallback={<p className="min-h-dvh bg-[#0c0e14] p-6 text-sm text-[#9ba3b5]">Loading…</p>}
+                  >
+                    <MotionLabPage />
                   </React.Suspense>
                 }
               />

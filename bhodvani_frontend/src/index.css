@@ -267,3 +267,95 @@ h3 {
     scroll-behavior: auto !important;
   }
 }
+
+/* -------------------------------------------------------------------------- */
+/* Arena Motion Lab Tokens (scoped to /dev/motion — real routes untouched)    */
+/* Dark-first competitive college arena. Sharp corners, flat color blocks,    */
+/* expanded heavy Anek display type. Zero gradients, glows, glass, or stars.  */
+/* -------------------------------------------------------------------------- */
+
+[data-arena="true"] {
+  color-scheme: dark;
+
+  --a-bg: #0c0e14;
+  --a-surface: #151822;
+  --a-surface-2: #1d212e;
+  --a-rule: #2b3142;
+  --a-rule-strong: #434c66;
+
+  --a-ink: #f5f7fa;
+  --a-ink-muted: #9ba3b5;
+  --a-on-bright: #0c0e14;
+
+  --a-blue: #2b59ff;
+  --a-blue-ink: #6e8eff;
+  --a-green: #2fa84f;
+  --a-green-ink: #57d679;
+  --a-yellow: #ffc531;
+  --a-coral: #ff6257;
+
+  background-color: var(--a-bg);
+  color: var(--a-ink);
+  font-family: var(--font-sans-active);
+}
+
+[data-arena="true"] :focus-visible {
+  outline: 2px solid var(--a-yellow);
+  outline-offset: 2px;
+  transition: none;
+}
+
+.arena-display {
+  font-family: var(--font-sans-active);
+  font-weight: 800;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125, "wght" 800;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+[data-script="indic"] .arena-display {
+  line-height: 1.38;
+  letter-spacing: 0;
+}
+
+.arena-label {
+  font-family: var(--font-sans-active);
+  font-weight: 700;
+  font-stretch: 112%;
+  font-variation-settings: "wdth" 112, "wght" 700;
+  letter-spacing: 0.04em;
+}
+
+[data-script="indic"] .arena-label {
+  letter-spacing: 0;
+}
+
+.arena-slim-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1rem;
+  border-radius: 3px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 100ms ease-out,
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.arena-slim-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.985);
+}
+
+.arena-slim-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
