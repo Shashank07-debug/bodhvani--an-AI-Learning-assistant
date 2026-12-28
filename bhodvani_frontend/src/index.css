@@ -1,0 +1,331 @@
+@import "tailwindcss";
+
+/* -------------------------------------------------------------------------- */
+/* Bodhvani Design Tokens — "Light up your sky"                               */
+/* Hallmark Floor: Every color and font declared here. No magic literals      */
+/* outside this token block.                                                  */
+/* -------------------------------------------------------------------------- */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Core brand palette */
+  --sky-deep: #12153a;
+  --sky-indigo: #1b1f4b;
+  --sky-elevated: #242960;
+  --sky-sunken: #0d102e;
+  --sky-horizon: #2d3373;
+
+  --marigold: #ffb627;
+  --marigold-hover: #ffc552;
+  --marigold-soft: rgba(255, 182, 39, 0.14);
+  --marigold-border: rgba(255, 182, 39, 0.4);
+  --marigold-text: #ffcb66;
+
+  --teal: #0fa3a3;
+  --teal-text: #2fd1d1;
+  --teal-soft: rgba(15, 163, 163, 0.16);
+  --teal-border: rgba(47, 209, 209, 0.42);
+
+  --coral: #ff6b6b;
+  --coral-text: #ff8f8f;
+  --coral-soft: rgba(255, 107, 107, 0.14);
+  --coral-border: rgba(255, 143, 143, 0.4);
+
+  --paper: #f7f8ff;
+
+  /* Semantic surfaces */
+  --bg: var(--sky-deep);
+  --surface: var(--sky-indigo);
+  --surface-elevated: var(--sky-elevated);
+  --surface-sunken: var(--sky-sunken);
+  --surface-glass: rgba(27, 31, 75, 0.86);
+
+  /* Text */
+  --fg: #f7f8ff;
+  --fg-muted: #b9c0e8;
+  --fg-subtle: #949dc9;
+
+  /* Borders & focus */
+  --border: rgba(185, 192, 232, 0.18);
+  --border-strong: rgba(185, 192, 232, 0.34);
+  --focus-ring: #ffb627;
+
+  /* Primary CTA */
+  --primary: var(--marigold);
+  --primary-hover: var(--marigold-hover);
+  --primary-fg: #12153a;
+  --primary-soft: var(--marigold-soft);
+  --primary-text: var(--marigold-text);
+
+  /* Teach-it-back accent */
+  --teach-accent: #52e3c2;
+  --teach-soft: rgba(82, 227, 194, 0.14);
+
+  /* Shadows */
+  --shadow-card: 0 12px 32px -12px rgba(6, 8, 28, 0.55);
+  --shadow-orb-marigold: 0 0 42px rgba(255, 182, 39, 0.32);
+  --shadow-orb-teal: 0 0 42px rgba(15, 163, 163, 0.38);
+  --shadow-orb-coral: 0 0 42px rgba(255, 107, 107, 0.32);
+
+  /* Sky ambient backdrop */
+  --sky-radial-a: rgba(15, 163, 163, 0.14);
+  --sky-radial-b: rgba(255, 182, 39, 0.1);
+  --star-dim: rgba(247, 248, 255, 0.28);
+  --star-line: rgba(185, 192, 232, 0.22);
+
+  /* Typography */
+  --font-display: "Baloo 2", "Noto Sans", system-ui, sans-serif;
+  --font-body: "Noto Sans", system-ui, -apple-system, sans-serif;
+  --font-script: var(--font-body);
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii */
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+  --radius-pill: 9999px;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f7f8ff;
+  --surface: #ffffff;
+  --surface-elevated: #eef0fc;
+  --surface-sunken: #e4e7fa;
+  --surface-glass: rgba(255, 255, 255, 0.9);
+
+  --fg: #12153a;
+  --fg-muted: #404675;
+  --fg-subtle: #555c8f;
+
+  --border: rgba(27, 31, 75, 0.14);
+  --border-strong: rgba(27, 31, 75, 0.28);
+  --focus-ring: #1b1f4b;
+
+  --primary: #ffb627;
+  --primary-hover: #f0a40f;
+  --primary-fg: #12153a;
+  --primary-soft: rgba(255, 182, 39, 0.22);
+  --primary-text: #855200;
+
+  --teal: #0fa3a3;
+  --teal-text: #0a7373;
+  --teal-soft: rgba(15, 163, 163, 0.13);
+  --teal-border: rgba(10, 115, 115, 0.35);
+
+  --coral: #e55050;
+  --coral-text: #b83232;
+  --coral-soft: rgba(255, 107, 107, 0.14);
+  --coral-border: rgba(184, 50, 50, 0.32);
+
+  --teach-accent: #08695a;
+  --teach-soft: rgba(8, 105, 90, 0.11);
+
+  --shadow-card: 0 10px 28px -14px rgba(18, 21, 58, 0.18);
+  --shadow-orb-marigold: 0 12px 36px rgba(255, 182, 39, 0.36);
+  --shadow-orb-teal: 0 12px 36px rgba(15, 163, 163, 0.3);
+  --shadow-orb-coral: 0 12px 36px rgba(229, 80, 80, 0.28);
+
+  --sky-radial-a: rgba(15, 163, 163, 0.08);
+  --sky-radial-b: rgba(255, 182, 39, 0.1);
+  --star-dim: rgba(27, 31, 75, 0.22);
+  --star-line: rgba(27, 31, 75, 0.16);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-soft: var(--primary-soft);
+  --color-primary-text: var(--primary-text);
+  --color-teal: var(--teal);
+  --color-teal-text: var(--teal-text);
+  --color-teal-soft: var(--teal-soft);
+  --color-teal-border: var(--teal-border);
+  --color-coral: var(--coral);
+  --color-coral-text: var(--coral-text);
+  --color-coral-soft: var(--coral-soft);
+  --color-coral-border: var(--coral-border);
+  --color-sky-deep: var(--sky-deep);
+  --color-sky-indigo: var(--sky-indigo);
+  --color-marigold: var(--marigold);
+  --color-paper: var(--paper);
+  --color-teach: var(--teach-accent);
+  --color-teach-soft: var(--teach-soft);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-script);
+  --font-mono: var(--font-mono);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Base rules (Hallmark Floor)                                                */
+/* -------------------------------------------------------------------------- */
+
+html,
+body {
+  overflow-x: clip;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-script);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100dvh;
+  background-image:
+    radial-gradient(48rem 28rem at 12% -6%, var(--sky-radial-a), transparent 62%),
+    radial-gradient(42rem 26rem at 92% 4%, var(--sky-radial-b), transparent 60%);
+  background-repeat: no-repeat;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  overflow-wrap: break-word;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+/* Generous line height for Indic scripts to prevent matra/ascender clipping */
+[data-script="indic"] {
+  line-height: 1.72;
+}
+
+[data-script="indic"] h1,
+[data-script="indic"] h2,
+[data-script="indic"] h3,
+[data-script="indic"] .font-display {
+  line-height: 1.42;
+}
+
+/* Instant, unmistakable keyboard focus rings (Hallmark rule 26a, 15) */
+:focus-visible {
+  outline: 2.5px solid var(--focus-ring);
+  outline-offset: 2px;
+  transition: none;
+}
+
+/* Safe area helpers for mobile notches & home bars */
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+/* Calm surface card elevation */
+.sky-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+/* Specific, non-`all` transitions */
+.btn-transition {
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 140ms ease,
+    border-color 140ms ease,
+    color 140ms ease,
+    opacity 140ms ease;
+}
+
+.btn-transition:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+/* Tutor Orb keyframes — transform & opacity only */
+@keyframes orb-breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+@keyframes orb-pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+@keyframes orb-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes star-flicker {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.anim-orb-breathe {
+  animation: orb-breathe 3.4s ease-in-out infinite;
+}
+
+.anim-orb-ring {
+  animation: orb-pulse-ring 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.anim-orb-spin {
+  animation: orb-spin-slow 4.8s linear infinite;
+}
+
+.anim-star-flicker {
+  animation: star-flicker 2.8s ease-in-out infinite;
+}
+
+/* Reduced motion fallback (Hallmark rule 27) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .anim-orb-breathe,
+  .anim-orb-ring,
+  .anim-orb-spin,
+  .anim-star-flicker {
+    animation: none !important;
+  }
+}
