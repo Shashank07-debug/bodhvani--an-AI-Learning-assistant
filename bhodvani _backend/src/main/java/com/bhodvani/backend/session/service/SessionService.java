@@ -30,7 +30,7 @@ public class SessionService {
         Language language = Language.fromCode(request.language())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.BAD_REQUEST));
         var plan = orchestrator.createPlan(request.topic(), request.notes(),
-                language.label(), request.level());
+                language.label(), request.level(), request.mode());
         var session = new LearningSession(userId, request.topic(), request.notes(),
                 request.language(), request.level(), request.maxTurns(),
                 orchestrator.writePlan(plan));
@@ -75,6 +75,6 @@ public class SessionService {
         var plan = orchestrator.readPlan(s.getPlan());
         return new SessionResponse(s.getId(), s.getTopic(), s.getLanguage(), s.getLevel(),
                 s.getMaxTurns(), s.getStatus(), plan.openingQuestion(), plan.concepts(),
-                s.getCreatedAt());
+                s.getCreatedAt(), plan.mode() == null ? "TUTOR" : plan.mode());
     }
 }

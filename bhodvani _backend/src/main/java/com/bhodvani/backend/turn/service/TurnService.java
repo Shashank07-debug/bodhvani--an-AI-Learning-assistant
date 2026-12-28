@@ -69,7 +69,7 @@ public class TurnService {
 
         Language language = Language.fromCode(session.getLanguage()).orElseThrow();
         var reply = orchestrator.evaluate(language.label(), session.getLevel(),
-                context.toString());
+                context.toString(), plan.mode());
 
         boolean finished = reply.action().equals("FINISH") || turnNo >= session.getMaxTurns();
         var turn = new SessionTurn(sessionId, turnNo, request.clientTurnId(), question,

@@ -13,7 +13,7 @@ import tools.jackson.databind.ObjectMapper;
 @Service
 public class InterviewOrchestrator {
 
-    public record Plan(List<String> concepts, String openingQuestion) {
+    public record Plan(List<String> concepts, String openingQuestion, String mode) {
     }
 
     public record Reply(String feedback, String action, String question, String concept) {
@@ -30,15 +30,23 @@ public class InterviewOrchestrator {
         this.mapper = mapper;
     }
 
-    public Plan createPlan(String topic, String notes, String language, String level) {
-        return ask(prompts.planSystemPrompt(language, level),
-                prompts.planUserPrompt(topic, notes), Plan.class,
+    public Plan createPlan(String topic, String notes, String language, String level,
+                           String mode) {
+        boolean teach = "TEACH".equals(mode);
+        String system = teach
+                ? prompts.teachPlanSystemPrompt(language, level)
+                : prompts.planSystemPrompt(language, level);
+        Plan plan = ask(system, prompts.planUserPrompt(topic, notes), Plan.class,
                 p -> p.concepts() != null && !p.concepts().isEmpty()
                         && p.openingQuestion() != null);
+        return new Plan(plan.concepts(), plan.openingQuestion(), teach ? "TEACH" : "TUTOR");
     }
 
-    public Reply evaluate(String language, String level, String context) {
-        return ask(prompts.turnSystemPrompt(language, level), context, Reply.class,
+    public Reply evaluate(String language, String level, String context, String mode) {
+        String system = "TEACH".equals(mode)
+                ? prompts.teachTurnSystemPrompt(language, level)
+                : prompts.turnSystemPrompt(language, level);
+        return ask(system, context, Reply.class,
                 r -> r.feedback() != null && r.action() != null
                         && List.of("HINT", "NEXT", "FINISH").contains(r.action())
                         && (r.action().equals("FINISH") || r.question() != null));
