@@ -1,0 +1,63 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="210" viewBox="0 0 1000 210" fill="none">
+  <title>Bodhvani animated footer</title>
+  <desc>A glowing amber lamp-like symbol surrounded by gentle sound waves.</desc>
+
+  <defs>
+    <radialGradient id="footerGlow">
+      <stop offset="0%" stop-color="#F5B942" stop-opacity=".3"></stop>
+      <stop offset="100%" stop-color="#F5B942" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id="footerGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F9D77A"></stop>
+      <stop offset="100%" stop-color="#D99021"></stop>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="500" cy="88" rx="250" ry="95" fill="url(#footerGlow)">
+    <animate attributeName="opacity" values=".5;1;.5" dur="4s" repeatCount="indefinite"></animate>
+  </ellipse>
+
+  <g fill="none" stroke="#F5B942" stroke-width="1.5" opacity=".35">
+    <path d="M180 88C245 15 340 15 405 88"></path>
+    <path d="M160 88C240 -2 355 -2 435 88"></path>
+    <path d="M820 88C755 15 660 15 595 88"></path>
+    <path d="M840 88C760 -2 645 -2 565 88"></path>
+  </g>
+
+  <g transform="translate(500 78)">
+    <path d="M-33 8C-33 -20 33 -20 33 8C33 23 20 28 20 43H-20C-20 28 -33 23 -33 8Z" fill="#F5B942" fill-opacity=".10" stroke="url(#footerGold)" stroke-width="3"></path>
+    <path d="M-17 49H17M-13 57H13" stroke="#F5B942" stroke-width="3" stroke-linecap="round"></path>
+    <path d="M-9 8C-9 -3 9 -3 9 8C9 17 0 20 0 27" stroke="#F5B942" stroke-width="2.5" stroke-linecap="round"></path>
+    <path d="M-13 -38C-18 -48 -6 -54 0 -62C6 -54 18 -48 13 -38" stroke="#D99021" stroke-width="2" stroke-linecap="round"></path>
+    <circle r="64" stroke="#F5B942" stroke-opacity=".35">
+      <animate attributeName="r" values="58;72;58" dur="3.5s" repeatCount="indefinite"></animate>
+      <animate attributeName="opacity" values=".7;0;.7" dur="3.5s" repeatCount="indefinite"></animate>
+    </circle>
+  </g>
+
+  <g fill="#F5B942">
+    <circle cx="385" cy="52" r="2.5">
+      <animate attributeName="cy" values="52;42;52" dur="2s" repeatCount="indefinite"></animate>
+      <animate attributeName="opacity" values=".3;1;.3" dur="2s" repeatCount="indefinite"></animate>
+    </circle>
+    <circle cx="615" cy="52" r="2.5">
+      <animate attributeName="cy" values="52;42;52" dur="2.4s" repeatCount="indefinite"></animate>
+      <animate attributeName="opacity" values="1;.3;1" dur="2.4s" repeatCount="indefinite"></animate>
+    </circle>
+    <circle cx="420" cy="120" r="2">
+      <animate attributeName="opacity" values=".2;1;.2" dur="2.7s" repeatCount="indefinite"></animate>
+    </circle>
+    <circle cx="580" cy="120" r="2">
+      <animate attributeName="opacity" values="1;.2;1" dur="2.7s" repeatCount="indefinite"></animate>
+    </circle>
+  </g>
+
+  <text x="500" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="5" fill="#F5B942">
+    BODHVANI
+  </text>
+
+  <text x="500" y="188" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" letter-spacing="3" fill="#64748B">
+    UNDERSTANDING BEGINS WITH A QUESTION
+  </text>
+</svg>
