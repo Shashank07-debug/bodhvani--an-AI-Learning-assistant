@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">Animated waveform divider</title>
+<desc id="desc">A clean animated waveform section divider.</desc>
+<defs>
+  <style>
+    text { font-family: Inter, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif; }
+    .bg { fill:#0C0E14; } .white { fill:#F5F6FA; } .muted { fill:#A7ADBC; }
+    .blue { fill:#2B59FF; } .green { fill:#2FA84F; } .yellow { fill:#FFC531; } .coral { fill:#FF6257; }
+    .stroke-blue { stroke:#2B59FF; } .stroke-green { stroke:#2FA84F; }
+    .stroke-yellow { stroke:#FFC531; } .stroke-coral { stroke:#FF6257; }
+    .line { fill:none; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+    .label { font-size:22px; font-weight:700; } .small { font-size:17px; }
+    .headline { font-size:54px; font-weight:900; letter-spacing:-2px; }
+    @media (prefers-reduced-motion: reduce) { .motion { animation:none !important; } }
+  </style>
+</defs>
+<rect class="bg" width="1200" height="420"/>
+
+<path d="M0 210H1200" stroke="#343947" stroke-width="2"/>
+<g fill="none" stroke-width="6" stroke-linecap="round">
+ <path d="M40 210V200 M75 210V170 M110 210V140 M145 210V180 M180 210V155 M215 210V190 M250 210V165 M285 210V130 M320 210V180 M355 210V150 M390 210V190 M425 210V165 M460 210V135 M495 210V180 M530 210V155 M565 210V190 M600 210V145 M635 210V180 M670 210V160 M705 210V130 M740 210V175 M775 210V150 M810 210V190 M845 210V165 M880 210V135 M915 210V180 M950 210V155 M985 210V190 M1020 210V165 M1055 210V140 M1090 210V180 M1125 210V160 M1160 210V195" stroke="#2B59FF">
+ <animate attributeName="stroke" values="#2B59FF;#2FA84F;#2B59FF" dur="4s" repeatCount="indefinite"/>
+ </path>
+</g>
+
+</svg>

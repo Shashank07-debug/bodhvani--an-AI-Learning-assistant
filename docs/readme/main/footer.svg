@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">Bodhvani animated footer</title>
+<desc id="desc">Closing Bodhvani wordmark with moving voice waveform and multilingual script labels.</desc>
+<defs>
+  <style>
+    text { font-family: Inter, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif; }
+    .bg { fill:#0C0E14; } .white { fill:#F5F6FA; } .muted { fill:#A7ADBC; }
+    .blue { fill:#2B59FF; } .green { fill:#2FA84F; } .yellow { fill:#FFC531; } .coral { fill:#FF6257; }
+    .stroke-blue { stroke:#2B59FF; } .stroke-green { stroke:#2FA84F; }
+    .stroke-yellow { stroke:#FFC531; } .stroke-coral { stroke:#FF6257; }
+    .line { fill:none; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+    .label { font-size:22px; font-weight:700; } .small { font-size:17px; }
+    .headline { font-size:54px; font-weight:900; letter-spacing:-2px; }
+    @media (prefers-reduced-motion: reduce) { .motion { animation:none !important; } }
+  </style>
+</defs>
+<rect class="bg" width="1200" height="420"/>
+
+<text x="60" y="130" class="yellow small" letter-spacing="4" font-weight="800">BODHVANI</text>
+<text x="60" y="205" class="white" font-size="66" font-weight="900">Understand it.</text>
+<text x="60" y="275" class="white" font-size="66" font-weight="900">Explain it.</text>
+<text x="60" y="345" class="green" font-size="66" font-weight="900">Remember it.</text>
+<g class="muted" font-size="24" font-weight="700">
+ <text x="760" y="140">नमस्ते</text><text x="920" y="140">வணக்கம்</text>
+ <text x="760" y="205">ನಮಸ್ಕಾರ</text><text x="920" y="205">నమస్కారం</text>
+ <text x="760" y="270">বাংলা</text><text x="920" y="270">മലയാളം</text>
+</g>
+<path d="M760 335H1130" stroke="#2B59FF" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 12">
+ <animate attributeName="stroke-dashoffset" values="0;-104" dur="3s" repeatCount="indefinite"/>
+</path>
+
+</svg>

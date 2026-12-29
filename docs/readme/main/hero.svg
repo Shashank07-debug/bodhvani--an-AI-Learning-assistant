@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">Bodhvani animated hero</title>
+<desc id="desc">Kinetic Bodhvani title, animated voice waveform and cycling Indian language scripts.</desc>
+<defs>
+  <style>
+    text { font-family: Inter, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif; }
+    .bg { fill:#0C0E14; } .white { fill:#F5F6FA; } .muted { fill:#A7ADBC; }
+    .blue { fill:#2B59FF; } .green { fill:#2FA84F; } .yellow { fill:#FFC531; } .coral { fill:#FF6257; }
+    .stroke-blue { stroke:#2B59FF; } .stroke-green { stroke:#2FA84F; }
+    .stroke-yellow { stroke:#FFC531; } .stroke-coral { stroke:#FF6257; }
+    .line { fill:none; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+    .label { font-size:22px; font-weight:700; } .small { font-size:17px; }
+    .headline { font-size:54px; font-weight:900; letter-spacing:-2px; }
+    @media (prefers-reduced-motion: reduce) { .motion { animation:none !important; } }
+  </style>
+</defs>
+<rect class="bg" width="1200" height="420"/>
+
+<text x="66" y="112" class="yellow small" font-weight="800" letter-spacing="5">VOICE-FIRST SOCRATIC LEARNING</text>
+<text x="62" y="205" class="white headline">BODHVANI</text>
+<text x="66" y="250" class="muted label">Explain it aloud. See what you understand.</text>
+<g transform="translate(70 315)" fill="none" stroke-width="7" stroke-linecap="round">
+ <path d="M0 0V-12 M24 0V-30 M48 0V-48 M72 0V-20 M96 0V-62 M120 0V-34 M144 0V-14 M168 0V-42 M192 0V-22 M216 0V-55 M240 0V-25 M264 0V-44 M288 0V-15 M312 0V-34 M336 0V-58 M360 0V-23 M384 0V-43 M408 0V-18 M432 0V-35 M456 0V-12" stroke="#2B59FF">
+ <animate attributeName="opacity" values="0.45;1;0.45" dur="2.2s" repeatCount="indefinite"/>
+ </path></g>
+<g class="motion">
+ <text x="710" y="155" class="white" font-size="38" font-weight="700">नमस्ते</text>
+ <text x="710" y="205" class="green" font-size="34" font-weight="700">வணக்கம்</text>
+ <text x="710" y="255" class="yellow" font-size="34" font-weight="700">ನಮಸ್ಕಾರ</text>
+ <text x="710" y="305" class="coral" font-size="34" font-weight="700">నమస్కారం</text>
+ <animateTransform attributeName="transform" type="translate" values="0 10;0 -8;0 10" dur="5s" repeatCount="indefinite"/>
+</g>
+<rect x="64" y="360" width="1070" height="2" fill="#343947"/>
+<text x="66" y="395" class="muted small">11 INDIAN LANGUAGE OPTIONS  /  LEARN BY EXPLAINING</text>
+
+</svg>

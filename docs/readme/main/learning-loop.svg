@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">Bodhvani learning loop</title>
+<desc id="desc">Animated stages: topic, explain, XP, report and spaced revision on days one, three and seven.</desc>
+<defs>
+  <style>
+    text { font-family: Inter, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif; }
+    .bg { fill:#0C0E14; } .white { fill:#F5F6FA; } .muted { fill:#A7ADBC; }
+    .blue { fill:#2B59FF; } .green { fill:#2FA84F; } .yellow { fill:#FFC531; } .coral { fill:#FF6257; }
+    .stroke-blue { stroke:#2B59FF; } .stroke-green { stroke:#2FA84F; }
+    .stroke-yellow { stroke:#FFC531; } .stroke-coral { stroke:#FF6257; }
+    .line { fill:none; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+    .label { font-size:22px; font-weight:700; } .small { font-size:17px; }
+    .headline { font-size:54px; font-weight:900; letter-spacing:-2px; }
+    @media (prefers-reduced-motion: reduce) { .motion { animation:none !important; } }
+  </style>
+</defs>
+<rect class="bg" width="1200" height="420"/>
+
+<text x="60" y="62" class="yellow small" letter-spacing="3" font-weight="800">THE LEARNING LOOP</text>
+<g font-weight="800" font-size="21" text-anchor="middle">
+ <rect x="48" y="142" width="190" height="92" fill="#2B59FF"/><text x="143" y="196" class="white">01 / TOPIC</text>
+ <rect x="278" y="142" width="190" height="92" fill="#2FA84F"/><text x="373" y="196" class="white">02 / EXPLAIN</text>
+ <rect x="508" y="142" width="160" height="92" fill="#FFC531"/><text x="588" y="196" fill="#0C0E14">03 / XP</text>
+ <rect x="708" y="142" width="190" height="92" fill="#FF6257"/><text x="803" y="196" class="white">04 / REPORT</text>
+</g>
+<g stroke="#F5F6FA" stroke-width="3" fill="none"><path d="M238 188H278 M468 188H508 M668 188H708"/></g>
+<g class="motion">
+ <circle cx="143" cy="188" r="9" fill="#FFFFFF"><animate attributeName="cx" values="143;373;588;803;1025;143" dur="8s" repeatCount="indefinite"/></circle>
+</g>
+<path d="M803 234V285H1025V234" class="line stroke-yellow"/>
+<text x="1025" y="120" class="white label" text-anchor="middle">REVISE</text>
+<g text-anchor="middle">
+ <circle cx="950" cy="338" r="30" fill="#2B59FF"/><text x="950" y="345" class="white small">D1</text>
+ <circle cx="1025" cy="338" r="30" fill="#2FA84F"/><text x="1025" y="345" class="white small">D3</text>
+ <circle cx="1100" cy="338" r="30" fill="#FFC531"/><text x="1100" y="345" fill="#0C0E14" class="small">D7</text>
+</g>
+<text x="60" y="370" class="muted small">CHOOSE A CONCEPT → EXPLAIN IT → EARN XP → REVIEW EVIDENCE → RECALL LATER</text>
+
+</svg>

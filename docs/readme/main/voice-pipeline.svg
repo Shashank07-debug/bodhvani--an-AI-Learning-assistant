@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">Voice processing pipeline</title>
+<desc id="desc">Mic capture flows to speech-to-text, Socratic tutor reasoning and text-to-speech playback.</desc>
+<defs>
+  <style>
+    text { font-family: Inter, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif; }
+    .bg { fill:#0C0E14; } .white { fill:#F5F6FA; } .muted { fill:#A7ADBC; }
+    .blue { fill:#2B59FF; } .green { fill:#2FA84F; } .yellow { fill:#FFC531; } .coral { fill:#FF6257; }
+    .stroke-blue { stroke:#2B59FF; } .stroke-green { stroke:#2FA84F; }
+    .stroke-yellow { stroke:#FFC531; } .stroke-coral { stroke:#FF6257; }
+    .line { fill:none; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+    .label { font-size:22px; font-weight:700; } .small { font-size:17px; }
+    .headline { font-size:54px; font-weight:900; letter-spacing:-2px; }
+    @media (prefers-reduced-motion: reduce) { .motion { animation:none !important; } }
+  </style>
+</defs>
+<rect class="bg" width="1200" height="420"/>
+
+<text x="60" y="65" class="yellow small" letter-spacing="3" font-weight="800">VOICE PIPELINE</text>
+<g text-anchor="middle">
+ <rect x="50" y="130" width="210" height="150" fill="#171B25" stroke="#2B59FF" stroke-width="3"/>
+ <path d="M145 165v44a24 24 0 0 0 48 0v-44a24 24 0 0 0-48 0 M133 208a36 36 0 0 0 72 0 M169 244v18 M151 262h36" class="line stroke-blue"/>
+ <text x="155" y="315" class="white label">MIC</text>
+ <rect x="340" y="130" width="210" height="150" fill="#171B25" stroke="#2FA84F" stroke-width="3"/>
+ <path d="M370 188h20l15-20 20 42 20-55 20 33h30" class="line stroke-green"/>
+ <text x="445" y="315" class="white label">SPEECH → TEXT</text>
+ <rect x="630" y="130" width="210" height="150" fill="#171B25" stroke="#FFC531" stroke-width="3"/>
+ <path d="M680 185h110 M680 210h80 M680 235h95" class="line stroke-yellow"/>
+ <text x="735" y="315" class="white label">SOCRATIC TUTOR</text>
+ <rect x="920" y="130" width="230" height="150" fill="#171B25" stroke="#FF6257" stroke-width="3"/>
+ <path d="M955 195h20l15-25 20 55 20-65 20 50 20-25h20" class="line stroke-coral"/>
+ <text x="1035" y="315" class="white label">TEXT → SPEECH</text>
+</g>
+<g fill="#F5F6FA"><path d="M270 198l20-12v24z M560 198l20-12v24z M850 198l20-12v24z"/></g>
+<path d="M260 198H290 M550 198H580 M840 198H870" class="line stroke-blue"/>
+<circle r="8" fill="#FFC531"><animateMotion dur="6s" repeatCount="indefinite" path="M260 198H290 M550 198H580 M840 198H870"/></circle>
+<text x="60" y="385" class="muted small">BROWSER AUDIO → BACKEND → SARVAM → BACKEND → BROWSER AUDIO</text>
+
+</svg>

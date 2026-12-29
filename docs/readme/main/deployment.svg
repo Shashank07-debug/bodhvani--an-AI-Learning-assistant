@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">Bodhvani deployment pipeline</title>
+<desc id="desc">GitHub source flows to Cloudflare frontend hosting and an EC2 backend behind Caddy.</desc>
+<defs>
+  <style>
+    text { font-family: Inter, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif; }
+    .bg { fill:#0C0E14; } .white { fill:#F5F6FA; } .muted { fill:#A7ADBC; }
+    .blue { fill:#2B59FF; } .green { fill:#2FA84F; } .yellow { fill:#FFC531; } .coral { fill:#FF6257; }
+    .stroke-blue { stroke:#2B59FF; } .stroke-green { stroke:#2FA84F; }
+    .stroke-yellow { stroke:#FFC531; } .stroke-coral { stroke:#FF6257; }
+    .line { fill:none; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+    .label { font-size:22px; font-weight:700; } .small { font-size:17px; }
+    .headline { font-size:54px; font-weight:900; letter-spacing:-2px; }
+    @media (prefers-reduced-motion: reduce) { .motion { animation:none !important; } }
+  </style>
+</defs>
+<rect class="bg" width="1200" height="420"/>
+
+<text x="55" y="62" class="yellow small" letter-spacing="3" font-weight="800">DEPLOYMENT PATH</text>
+<g text-anchor="middle">
+ <rect x="55" y="145" width="230" height="125" fill="#171B25" stroke="#F5F6FA" stroke-width="3"/><text x="170" y="195" class="white label">GITHUB</text><text x="170" y="230" class="muted small">Source + commits</text>
+ <rect x="485" y="85" width="260" height="125" fill="#171B25" stroke="#2B59FF" stroke-width="3"/><text x="615" y="135" class="white label">CLOUDFLARE</text><text x="615" y="170" class="muted small">Frontend app</text>
+ <rect x="485" y="255" width="260" height="125" fill="#171B25" stroke="#2FA84F" stroke-width="3"/><text x="615" y="305" class="white label">AWS EC2</text><text x="615" y="340" class="muted small">Docker Compose</text>
+ <rect x="905" y="255" width="240" height="125" fill="#171B25" stroke="#FFC531" stroke-width="3"/><text x="1025" y="305" class="white label">CADDY → API</text><text x="1025" y="340" class="muted small">Spring Boot + DB</text>
+</g>
+<path d="M285 205L485 147 M285 205L485 317 M745 317H905" class="line stroke-blue"/>
+<g fill="#FFC531"><circle r="8"><animateMotion dur="5s" repeatCount="indefinite" path="M285 205L485 147"/></circle><circle r="8"><animateMotion dur="5.5s" repeatCount="indefinite" path="M285 205L485 317"/></circle><circle r="8"><animateMotion dur="4s" repeatCount="indefinite" path="M745 317H905"/></circle></g>
+<text x="55" y="405" class="muted small">FRONTEND EDGE DEPLOYMENT · BACKEND CONTAINER DEPLOYMENT · HTTPS REVERSE PROXY</text>
+
+</svg>

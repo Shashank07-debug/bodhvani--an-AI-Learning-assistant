@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">Bodhvani gamification</title>
+<desc id="desc">XP increases, a level threshold is crossed and badges appear as milestones.</desc>
+<defs>
+  <style>
+    text { font-family: Inter, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif; }
+    .bg { fill:#0C0E14; } .white { fill:#F5F6FA; } .muted { fill:#A7ADBC; }
+    .blue { fill:#2B59FF; } .green { fill:#2FA84F; } .yellow { fill:#FFC531; } .coral { fill:#FF6257; }
+    .stroke-blue { stroke:#2B59FF; } .stroke-green { stroke:#2FA84F; }
+    .stroke-yellow { stroke:#FFC531; } .stroke-coral { stroke:#FF6257; }
+    .line { fill:none; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+    .label { font-size:22px; font-weight:700; } .small { font-size:17px; }
+    .headline { font-size:54px; font-weight:900; letter-spacing:-2px; }
+    @media (prefers-reduced-motion: reduce) { .motion { animation:none !important; } }
+  </style>
+</defs>
+<rect class="bg" width="1200" height="420"/>
+
+<text x="60" y="62" class="yellow small" letter-spacing="3" font-weight="800">PROGRESS IS BUILT FROM LEARNING ACTIVITY</text>
+<text x="70" y="150" class="white headline">XP</text>
+<text x="190" y="150" class="yellow" font-size="60" font-weight="900">
+ <tspan>0</tspan><animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite"/>
+</text>
+<rect x="70" y="195" width="720" height="26" fill="#252A36"/>
+<rect x="70" y="195" width="0" height="26" fill="#2FA84F"><animate attributeName="width" values="0;720;0" dur="6s" repeatCount="indefinite"/></rect>
+<text x="70" y="260" class="muted label">LEVEL 1</text>
+<text x="790" y="260" class="yellow label" text-anchor="end">LEVEL 2 · 200 XP</text>
+<g text-anchor="middle" font-size="18" font-weight="800">
+ <rect x="70" y="305" width="210" height="65" fill="#2B59FF"/><text x="175" y="345" class="white">FIRST SESSION</text>
+ <rect x="330" y="305" width="210" height="65" fill="#2FA84F"/><text x="435" y="345" class="white">3-DAY STREAK</text>
+ <rect x="590" y="305" width="210" height="65" fill="#FFC531"/><text x="695" y="345" fill="#0C0E14">TOPIC MASTER</text>
+ <rect x="850" y="305" width="280" height="65" fill="#FF6257"/><text x="990" y="345" class="white">3 LANGUAGES</text>
+</g>
+<text x="850" y="145" class="muted small">Badges unlock from activity rules</text>
+
+</svg>

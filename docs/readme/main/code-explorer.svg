@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+<title id="title">Repository explorer animation</title>
+<desc id="desc">Repository tree unfolds while a documentation panel types in.</desc>
+<defs>
+  <style>
+    text { font-family: Inter, "Noto Sans", "Noto Sans Devanagari", Arial, sans-serif; }
+    .bg { fill:#0C0E14; } .white { fill:#F5F6FA; } .muted { fill:#A7ADBC; }
+    .blue { fill:#2B59FF; } .green { fill:#2FA84F; } .yellow { fill:#FFC531; } .coral { fill:#FF6257; }
+    .stroke-blue { stroke:#2B59FF; } .stroke-green { stroke:#2FA84F; }
+    .stroke-yellow { stroke:#FFC531; } .stroke-coral { stroke:#FF6257; }
+    .line { fill:none; stroke-width:4; stroke-linecap:round; stroke-linejoin:round; }
+    .label { font-size:22px; font-weight:700; } .small { font-size:17px; }
+    .headline { font-size:54px; font-weight:900; letter-spacing:-2px; }
+    @media (prefers-reduced-motion: reduce) { .motion { animation:none !important; } }
+  </style>
+</defs>
+<rect class="bg" width="1200" height="420"/>
+
+<text x="55" y="60" class="yellow small" letter-spacing="3" font-weight="800">CODEBASE EXPLORER</text>
+<rect x="55" y="95" width="490" height="275" fill="#171B25" stroke="#2B59FF" stroke-width="2"/>
+<text x="85" y="135" class="green label">bodhvani/</text>
+<g class="white" font-size="21">
+ <text x="100" y="180">├── bhodvani_frontend/</text>
+ <text x="100" y="220">│   ├── src/</text>
+ <text x="100" y="260">│   └── package.json</text>
+ <text x="100" y="300">└── bhodvani _backend/</text>
+ <text x="100" y="340">    ├── src/</text>
+</g>
+<rect x="600" y="95" width="545" height="275" fill="#171B25" stroke="#2FA84F" stroke-width="2"/>
+<text x="635" y="135" class="yellow label">DOCUMENTATION.md</text>
+<text x="635" y="190" class="white" font-size="23"># Project overview</text>
+<text x="635" y="230" class="muted" font-size="19">A voice-first Socratic learning app...</text>
+<text x="635" y="270" class="muted" font-size="19">Frontend → API → PostgreSQL / Sarvam</text>
+<rect x="635" y="300" width="0" height="4" fill="#FFC531"><animate attributeName="width" values="0;420;0" dur="5s" repeatCount="indefinite"/></rect>
+<path d="M545 230H600" class="line stroke-yellow"/>
+<circle r="7" fill="#FFC531"><animateMotion dur="3s" repeatCount="indefinite" path="M545 230H600"/></circle>
+
+</svg>
