@@ -5,7 +5,6 @@ import { AppShell } from "@/components/layout/AppShell";
 import { AUTH_EXPIRED_EVENT, ApiProvider } from "@/lib/api-context";
 import { isTokenExpired } from "@/lib/auth";
 import { applyLanguageFont } from "@/lib/languages";
-import { GameReadyPage } from "@/pages/GameReadyPage";
 import { HomePage } from "@/pages/HomePage";
 import { LoginPage } from "@/pages/LoginPage";
 import { OnboardingPage } from "@/pages/OnboardingPage";
@@ -22,6 +21,30 @@ const NewSessionPage = React.lazy(() =>
 const LiveInterviewPage = React.lazy(() =>
   import("@/pages/LiveInterviewPage").then((m) => ({
     default: m.LiveInterviewPage,
+  })),
+);
+
+const RevisePage = React.lazy(() =>
+  import("@/pages/RevisePage").then((m) => ({
+    default: m.RevisePage,
+  })),
+);
+
+const LearningMapPage = React.lazy(() =>
+  import("@/pages/LearningMapPage").then((m) => ({
+    default: m.LearningMapPage,
+  })),
+);
+
+const ReportPage = React.lazy(() =>
+  import("@/pages/ReportPage").then((m) => ({
+    default: m.ReportPage,
+  })),
+);
+
+const TeachPage = React.lazy(() =>
+  import("@/pages/TeachPage").then((m) => ({
+    default: m.TeachPage,
   })),
 );
 
@@ -97,7 +120,9 @@ function AuthSessionListener() {
     if (state.token && isTokenExpired(state.token)) {
       const current = `${window.location.pathname}${window.location.search}`;
       const returnTo =
-        current === "/" || current.startsWith("/login") ? null : current;
+        current === "/" || current.startsWith("/login") || current.startsWith("/signup")
+          ? null
+          : current;
       state.clearAuth(returnTo, "expired");
       queryClient.clear();
     }
@@ -127,7 +152,8 @@ export function App() {
           <AuthSessionListener />
           <Routes>
             {/* Auth & Onboarding (focus arena layouts, zero bottom nav) */}
-            <Route path="/login" element={<LoginPage />} />
+            <Route path="/login" element={<LoginPage mode="login" />} />
+            <Route path="/signup" element={<LoginPage mode="signup" />} />
             <Route path="/onboarding" element={<OnboardingPage />} />
 
             {/* Focus interview layout — hides bottom nav & desktop rail */}
@@ -208,31 +234,57 @@ export function App() {
               <Route
                 path="/revise"
                 element={
-                  <GameReadyPage
-                    title="Revision"
-                    description="No concepts are due right now. Finish a topic to unlock spaced review quests."
-                    accent="coral"
-                    icon="revise"
-                    primaryCtaLabel="Back to home"
-                    primaryCtaTo="/home"
-                    secondaryCtaLabel="Start a new path"
-                    secondaryCtaTo="/learn"
-                  />
+                  <React.Suspense
+                    fallback={
+                      <p className="py-8 text-sm font-semibold text-[var(--g-ink-muted)]">
+                        Loading…
+                      </p>
+                    }
+                  >
+                    <RevisePage />
+                  </React.Suspense>
+                }
+              />
+              <Route
+                path="/map"
+                element={
+                  <React.Suspense
+                    fallback={
+                      <p className="py-8 text-sm font-semibold text-[var(--g-ink-muted)]">
+                        Loading…
+                      </p>
+                    }
+                  >
+                    <LearningMapPage />
+                  </React.Suspense>
+                }
+              />
+              <Route
+                path="/report/:sessionId"
+                element={
+                  <React.Suspense
+                    fallback={
+                      <p className="py-8 text-sm font-semibold text-[var(--g-ink-muted)]">
+                        Loading…
+                      </p>
+                    }
+                  >
+                    <ReportPage />
+                  </React.Suspense>
                 }
               />
               <Route
                 path="/teach"
                 element={
-                  <GameReadyPage
-                    title="Teach it back"
-                    description="Flip the roles and explain a topic to Bodhvani in your own words."
-                    accent="yellow"
-                    icon="teach"
-                    primaryCtaLabel="Start a new path"
-                    primaryCtaTo="/learn"
-                    secondaryCtaLabel="Back to home"
-                    secondaryCtaTo="/home"
-                  />
+                  <React.Suspense
+                    fallback={
+                      <p className="py-8 text-sm font-semibold text-[var(--g-ink-muted)]">
+                        Loading…
+                      </p>
+                    }
+                  >
+                    <TeachPage />
+                  </React.Suspense>
                 }
               />
               <Route path="/me" element={<ProfilePage />} />

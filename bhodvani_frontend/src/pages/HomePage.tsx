@@ -173,16 +173,21 @@ export function HomePage() {
           </WindingPath>
         </div>
 
-        <div className="flex w-full flex-col gap-2.5 sm:max-w-lg sm:flex-row">
+        <div className="flex w-full flex-col gap-2.5 sm:max-w-xl sm:flex-row">
           <Link to="/login?returnTo=/home" className="w-full sm:w-auto">
             <GameButton variant="blue" size="lg" fullWidth>
               <LogIn className="h-4 w-4" />
-              <span>Sign in with Google</span>
+              <span>Log in</span>
+            </GameButton>
+          </Link>
+          <Link to="/signup?returnTo=/home" className="w-full sm:w-auto">
+            <GameButton variant="green" size="lg" fullWidth>
+              <span>Sign up</span>
             </GameButton>
           </Link>
           <Link to="/interview/sample" className="w-full sm:w-auto">
             <GameButton variant="neutral" size="lg" fullWidth>
-              <span>Try a practice round</span>
+              <span>Practice round</span>
             </GameButton>
           </Link>
         </div>

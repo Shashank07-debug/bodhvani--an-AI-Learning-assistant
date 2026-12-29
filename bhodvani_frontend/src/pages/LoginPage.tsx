@@ -11,13 +11,18 @@ import { useApi } from "@/lib/api-context";
 import { sanitizeReturnTo } from "@/lib/auth";
 import { useAppStore } from "@/stores/app-store";
 
+export interface LoginPageProps {
+  mode?: "login" | "signup";
+}
+
 /**
- * Arena sign-in page (`/login`).
- * - Uses real Google Identity Services (`POST /api/auth/google`).
+ * Arena Log in (`/login`) & Sign up (`/signup`) page.
+ * - Both use real Google Identity Services (`POST /api/auth/google`), which
+ *   creates an account automatically on first sign-in on the backend.
  * - Preserves `returnTo` query/store path and handles expired token notices.
  * - Dev-only Email OTP form sits strictly behind literal `import.meta.env.DEV`.
  */
-export function LoginPage() {
+export function LoginPage({ mode = "login" }: LoginPageProps) {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const queryClient = useQueryClient();
@@ -30,6 +35,12 @@ export function LoginPage() {
   const consumeReturnTo = useAppStore((s) => s.consumeReturnTo);
   const setToken = useAppStore((s) => s.setToken);
 
+  const isSignup = mode === "signup";
+  const returnToParam = params.get("returnTo");
+  const switchQuery = returnToParam
+    ? `?returnTo=${encodeURIComponent(returnToParam)}`
+    : "";
+
   // Dev-only OTP state (never compiled into production)
   const [otpOpen, setOtpOpen] = useState(false);
   const [email, setEmail] = useState("");
@@ -40,11 +51,10 @@ export function LoginPage() {
 
   const completeSignIn = () => {
     queryClient.clear();
-    const fromQuery = params.get("returnTo");
     const fromStore = consumeReturnTo();
-    const target = sanitizeReturnTo(fromQuery ?? fromStore, "");
+    const target = sanitizeReturnTo(returnToParam ?? fromStore, "");
 
-    if (!onboardingDone && (!target || target === "/home" || target === "/")) {
+    if (isSignup || (!onboardingDone && (!target || target === "/home" || target === "/"))) {
       navigate("/onboarding", { replace: true });
       return;
     }
@@ -82,7 +92,6 @@ export function LoginPage() {
 
   return (
     <div className="flex min-h-dvh w-full flex-col bg-[var(--g-bg)] text-[var(--g-ink)]">
-      {/* Compact arena top bar */}
       <header className="pt-safe flex min-h-14 items-center justify-between border-b border-[var(--g-border)] px-4 py-1.5 sm:px-8">
         <Link to="/home" className="flex min-h-11 items-center">
           <BrandLogo />
@@ -105,7 +114,7 @@ export function LoginPage() {
               className="flex items-start gap-2.5 border-l-4 border-[var(--g-coral)] bg-[var(--g-coral-soft)] px-3.5 py-2.5 text-sm font-bold text-[var(--g-coral-text)]"
             >
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-              <span>Your session expired. Sign in again to continue.</span>
+              <span>Your session expired. Log in again to continue.</span>
             </div>
           )}
 
@@ -119,19 +128,52 @@ export function LoginPage() {
           )}
 
           <div className="flex items-stretch gap-3.5">
-            <div aria-hidden="true" className="w-2 shrink-0 bg-[var(--g-yellow)]" />
+            <div
+              aria-hidden="true"
+              className={
+                isSignup
+                  ? "w-2 shrink-0 bg-[var(--g-green)]"
+                  : "w-2 shrink-0 bg-[var(--g-yellow)]"
+              }
+            />
             <div>
               <h1 className="arena-display text-[clamp(2rem,9vw,3rem)] text-[var(--g-ink)]">
-                Enter the arena
+                {isSignup ? "Create your account" : "Log in"}
               </h1>
               <p className="mt-2 text-sm font-medium leading-relaxed text-[var(--g-ink-muted)] sm:text-base">
-                Explain concepts aloud in 11 Indian languages. Track real XP, streaks, and revisions.
+                {isSignup
+                  ? "Continue with Google to start your learning path in 11 Indian languages."
+                  : "Explain concepts aloud in 11 Indian languages. Track real XP, streaks, and revisions."}
               </p>
             </div>
           </div>
 
           <div className="flex flex-col gap-3 border border-[var(--g-border)] bg-[var(--g-surface)] p-4 sm:p-5">
             <GoogleSignInButton onSuccess={completeSignIn} />
+
+            <p className="text-xs font-medium text-[var(--g-ink-muted)]">
+              {isSignup ? (
+                <>
+                  Already have an account?{" "}
+                  <Link
+                    to={`/login${switchQuery}`}
+                    className="font-extrabold text-[var(--g-blue-text)] underline underline-offset-4"
+                  >
+                    Log in
+                  </Link>
+                </>
+              ) : (
+                <>
+                  New to Bodhvani?{" "}
+                  <Link
+                    to={`/signup${switchQuery}`}
+                    className="font-extrabold text-[var(--g-blue-text)] underline underline-offset-4"
+                  >
+                    Sign up
+                  </Link>
+                </>
+              )}
+            </p>
 
             {/* Dev-only Email OTP fallback (strictly removed from production builds) */}
             {import.meta.env.DEV && (

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 100" role="img" aria-labelledby="title desc" aria-label="Animated horizontal Bodhvani voice waveform divider">
+<title id="title">Bodhvani waveform divider</title>
+<desc id="desc">A smooth animated waveform line in the Bodhvani arena palette.</desc>
+<rect width="1200" height="100" fill="#0C0E14"/>
+<path d="M0 50H1200" stroke="#2B3142" stroke-width="2"/>
+<path d="M0 50 C70 50 70 18 140 18 S210 82 280 82 S350 28 420 28 S490 70 560 70 S630 12 700 12 S770 88 840 88 S910 35 980 35 S1050 64 1120 64 S1160 50 1200 50" fill="none" stroke="#2B59FF" stroke-width="5" stroke-linecap="square" stroke-dasharray="18 12">
+  <animate attributeName="stroke-dashoffset" from="0" to="-120" dur="2.4s" repeatCount="indefinite"/>
+</path>
+<circle cx="600" cy="50" r="7" fill="#FFC531">
+  <animate attributeName="r" values="5;10;5" dur="1.4s" repeatCount="indefinite"/>
+</circle>
+<path d="M40 92H1160" stroke="#2B3142" stroke-width="1"/>
+</svg>

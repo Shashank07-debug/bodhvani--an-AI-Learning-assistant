@@ -185,7 +185,7 @@ export type ExplainResponse = z.infer<typeof explainResponseSchema>;
 /* ------------------------------ Documents --------------------------------- */
 
 export const documentResponseSchema = z.object({
-  jobId: z.string(),
+  jobId: z.string().nullable().optional(),
   status: z.string(),
   text: z.string().nullable().optional(),
 });

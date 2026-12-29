@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc" aria-label="Animated four-step Bodhvani learning flow from topic selection to explanation, XP and revision">
+<title id="title">Bodhvani learning loop</title>
+<desc id="desc">Four arena-style cards connected by a moving pulse: pick a topic, explain, earn XP and revise.</desc>
+<rect width="1200" height="360" fill="#0C0E14"/>
+<path d="M70 180H1130" stroke="#434C66" stroke-width="4" stroke-dasharray="10 12"/>
+<path d="M70 180H1130" stroke="#2B59FF" stroke-width="4" stroke-dasharray="70 1060">
+  <animate attributeName="stroke-dashoffset" from="1130" to="0" dur="3.2s" repeatCount="indefinite"/>
+</path>
+<g font-family="Arial,sans-serif">
+  <g transform="translate(55 75)">
+    <rect width="240" height="210" fill="#151822" stroke="#2B59FF" stroke-width="3"/>
+    <rect width="240" height="10" fill="#2B59FF"/>
+    <text x="22" y="52" fill="#2B59FF" font-size="15" font-weight="800" letter-spacing="2">01 / START</text>
+    <text x="22" y="112" fill="#F5F7FA" font-size="30" font-weight="900">PICK A</text>
+    <text x="22" y="148" fill="#F5F7FA" font-size="30" font-weight="900">TOPIC</text>
+    <text x="22" y="184" fill="#9BA3B5" font-size="15" font-weight="600">Choose what to learn</text>
+  </g>
+  <g transform="translate(350 75)">
+    <rect width="240" height="210" fill="#151822" stroke="#FFC531" stroke-width="3"/>
+    <rect width="240" height="10" fill="#FFC531"/>
+    <text x="22" y="52" fill="#FFC531" font-size="15" font-weight="800" letter-spacing="2">02 / THINK</text>
+    <text x="22" y="112" fill="#F5F7FA" font-size="30" font-weight="900">EXPLAIN</text>
+    <text x="22" y="148" fill="#F5F7FA" font-size="30" font-weight="900">IT ALOUD</text>
+    <text x="22" y="184" fill="#9BA3B5" font-size="15" font-weight="600">Speak or type an answer</text>
+  </g>
+  <g transform="translate(645 75)">
+    <rect width="240" height="210" fill="#151822" stroke="#2FA84F" stroke-width="3"/>
+    <rect width="240" height="10" fill="#2FA84F"/>
+    <text x="22" y="52" fill="#2FA84F" font-size="15" font-weight="800" letter-spacing="2">03 / GROW</text>
+    <text x="22" y="112" fill="#F5F7FA" font-size="30" font-weight="900">EARN</text>
+    <text x="22" y="148" fill="#F5F7FA" font-size="30" font-weight="900">XP</text>
+    <text x="22" y="184" fill="#9BA3B5" font-size="15" font-weight="600">Track server-backed progress</text>
+  </g>
+  <g transform="translate(940 75)">
+    <rect width="205" height="210" fill="#151822" stroke="#FF6257" stroke-width="3"/>
+    <rect width="205" height="10" fill="#FF6257"/>
+    <text x="22" y="52" fill="#FF6257" font-size="15" font-weight="800" letter-spacing="2">04 / RETURN</text>
+    <text x="22" y="112" fill="#F5F7FA" font-size="30" font-weight="900">REVISE</text>
+    <text x="22" y="148" fill="#F5F7FA" font-size="25" font-weight="900">AND RECALL</text>
+    <text x="22" y="184" fill="#9BA3B5" font-size="15" font-weight="600">Review due concepts</text>
+  </g>
+</g>
+<circle r="10" fill="#FFC531" stroke="#0C0E14" stroke-width="4">
+  <animateMotion dur="3.2s" repeatCount="indefinite" path="M70 180H1130"/>
+</circle>
+</svg>

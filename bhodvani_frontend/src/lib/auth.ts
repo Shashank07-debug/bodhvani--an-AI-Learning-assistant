@@ -20,6 +20,47 @@ export function decodeJwtExpirySeconds(token: string): number | null {
   }
 }
 
+/**
+ * Extracts only the public display email and HTTPS avatar picture URL
+ * from a Google Identity Services ID token (never used for security checks).
+ */
+export function decodeGoogleIdTokenClaims(idToken: string): {
+  email: string | null;
+  picture: string | null;
+} {
+  try {
+    const parts = idToken.split(".");
+    if (parts.length !== 3 || !parts[1]) return { email: null, picture: null };
+    const base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+    const padded = base64 + "=".repeat((4 - (base64.length % 4)) % 4);
+    const bin = atob(padded);
+    const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+    const json = new TextDecoder().decode(bytes);
+    const payload = JSON.parse(json) as { email?: unknown; picture?: unknown };
+
+    const email =
+      typeof payload.email === "string" && payload.email.trim().length > 0
+        ? payload.email.trim()
+        : null;
+    const rawPic = typeof payload.picture === "string" ? payload.picture.trim() : "";
+    const picture = rawPic.startsWith("https://") ? rawPic : null;
+
+    return { email, picture };
+  } catch {
+    return { email: null, picture: null };
+  }
+}
+
+/**
+ * Returns the uppercase first character of an email for the avatar fallback.
+ */
+export function getInitialFromEmail(email: string | null | undefined): string {
+  const cleaned = (email ?? "").trim();
+  if (!cleaned) return "U";
+  const match = /[A-Za-z0-9]/.exec(cleaned);
+  return (match?.[0] ?? cleaned[0] ?? "U").toUpperCase();
+}
+
 export function isTokenExpired(
   token: string | null | undefined,
   nowMs = Date.now(),
@@ -38,7 +79,7 @@ export function sanitizeReturnTo(raw: string | null | undefined, fallback = "/ho
   if (!raw) return fallback;
   const trimmed = raw.trim();
   if (!trimmed.startsWith("/") || trimmed.startsWith("//")) return fallback;
-  if (trimmed.startsWith("/login")) return fallback;
+  if (trimmed.startsWith("/login") || trimmed.startsWith("/signup")) return fallback;
   return trimmed;
 }
 
@@ -82,7 +123,7 @@ export function buildHomePathNodes(params: {
       kind: "completed",
       title: s.topic,
       meta: completedAt ? formatShortDate(completedAt) : "Completed",
-      to: "/me",
+      to: `/report/${s.id}`,
     });
   }
 

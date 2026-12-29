@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AlertTriangle, Loader2 } from "lucide-react";
 import { getFriendlyErrorMessage } from "@/lib/api-client";
 import { useApi } from "@/lib/api-context";
+import { decodeGoogleIdTokenClaims } from "@/lib/auth";
 import { env } from "@/lib/env";
 import { useAppStore } from "@/stores/app-store";
 
@@ -72,6 +73,7 @@ export function GoogleSignInButton({ onSuccess }: GoogleSignInButtonProps) {
   const api = useApi();
   const theme = useAppStore((s) => s.theme);
   const setToken = useAppStore((s) => s.setToken);
+  const setUserInfo = useAppStore((s) => s.setUserInfo);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const onSuccessRef = useRef(onSuccess);
   onSuccessRef.current = onSuccess;
@@ -113,6 +115,8 @@ export function GoogleSignInButton({ onSuccess }: GoogleSignInButtonProps) {
             setErrorMsg(null);
             try {
               const res = await api.loginWithGoogle(idToken);
+              const claims = decodeGoogleIdTokenClaims(idToken);
+              setUserInfo({ email: claims.email, picture: claims.picture });
               setToken(res.token);
               onSuccessRef.current();
             } catch (err) {
@@ -143,7 +147,7 @@ export function GoogleSignInButton({ onSuccess }: GoogleSignInButtonProps) {
     return () => {
       cancelled = true;
     };
-  }, [api, setToken, theme]);
+  }, [api, setToken, setUserInfo, theme]);
 
   if (!env.googleClientId) {
     return (

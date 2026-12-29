@@ -11,6 +11,8 @@ interface AppState {
   soundEnabled: boolean;
   hapticsEnabled: boolean;
   token: string | null;
+  userEmail: string | null;
+  userPicture: string | null;
   returnTo: string | null;
   authNotice: AuthNotice;
   onboardingDone: boolean;
@@ -21,6 +23,7 @@ interface AppState {
   setSoundEnabled: (enabled: boolean) => void;
   setHapticsEnabled: (enabled: boolean) => void;
   setToken: (token: string | null) => void;
+  setUserInfo: (info: { email?: string | null; picture?: string | null }) => void;
   setAuthNotice: (notice: AuthNotice) => void;
   setOnboardingDone: (done: boolean) => void;
   setDraftTopic: (topic: string) => void;
@@ -36,6 +39,8 @@ export const useAppStore = create<AppState>()(
       soundEnabled: false,
       hapticsEnabled: false,
       token: null,
+      userEmail: null,
+      userPicture: null,
       returnTo: null,
       authNotice: null,
       onboardingDone: false,
@@ -46,11 +51,22 @@ export const useAppStore = create<AppState>()(
       setSoundEnabled: (soundEnabled) => set({ soundEnabled }),
       setHapticsEnabled: (hapticsEnabled) => set({ hapticsEnabled }),
       setToken: (token) => set({ token, authNotice: null }),
+      setUserInfo: ({ email, picture }) =>
+        set((state) => ({
+          userEmail: email !== undefined ? email : state.userEmail,
+          userPicture: picture !== undefined ? picture : state.userPicture,
+        })),
       setAuthNotice: (authNotice) => set({ authNotice }),
       setOnboardingDone: (onboardingDone) => set({ onboardingDone }),
       setDraftTopic: (draftTopic) => set({ draftTopic }),
       clearAuth: (returnTo = null, notice = "expired") =>
-        set({ token: null, returnTo, authNotice: notice }),
+        set({
+          token: null,
+          userEmail: null,
+          userPicture: null,
+          returnTo,
+          authNotice: notice,
+        }),
       consumeReturnTo: () => {
         const dest = get().returnTo;
         set({ returnTo: null });
@@ -65,6 +81,8 @@ export const useAppStore = create<AppState>()(
         soundEnabled: state.soundEnabled,
         hapticsEnabled: state.hapticsEnabled,
         token: state.token,
+        userEmail: state.userEmail,
+        userPicture: state.userPicture,
         onboardingDone: state.onboardingDone,
         draftTopic: state.draftTopic,
       }),

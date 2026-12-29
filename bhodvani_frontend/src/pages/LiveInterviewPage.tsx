@@ -5,7 +5,6 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
-  Check,
   ChevronDown,
   Keyboard,
   Loader2,
@@ -23,6 +22,8 @@ import { RoundStartOverlay } from "@/components/arena/RoundStartOverlay";
 import { VoiceWaveformCanvas } from "@/components/arena/VoiceWaveformCanvas";
 import { GameButton } from "@/components/game/GameButton";
 import { LanguagePickerSheet } from "@/components/LanguagePickerSheet";
+import { RewardCelebration } from "@/components/reward/RewardCelebration";
+import { StudyHelperPanel } from "@/components/study/StudyHelperPanel";
 import {
   Dialog,
   DialogClose,
@@ -51,7 +52,8 @@ import {
   TurnIdTracker,
 } from "@/lib/interview";
 import { getLanguageOption, type LanguageCode } from "@/lib/languages";
-import type { ReportResponse, TurnKind, TurnResponse } from "@/lib/schemas";
+import { diffProgress, type ProgressDelta } from "@/lib/progress";
+import type { ProgressResponse, ReportResponse, TurnKind, TurnResponse } from "@/lib/schemas";
 import { cn } from "@/lib/utils";
 import { useAppStore } from "@/stores/app-store";
 
@@ -101,6 +103,8 @@ export function LiveInterviewPage() {
   const [completedReport, setCompletedReport] = useState<ReportResponse | null>(
     null,
   );
+  const [progressDelta, setProgressDelta] = useState<ProgressDelta | null>(null);
+  const setDraftTopic = useAppStore((s) => s.setDraftTopic);
   const [online, setOnline] = useState(() =>
     typeof navigator === "undefined" ? true : navigator.onLine,
   );
@@ -367,8 +371,24 @@ export function LiveInterviewPage() {
     setErrorMsg(null);
     stopPlayback();
 
+    let beforeProgress: ProgressResponse | null = null;
+    try {
+      beforeProgress = await api.getProgress();
+    } catch {
+      beforeProgress = queryClient.getQueryData<ProgressResponse>(["progress"]) ?? null;
+    }
+
     try {
       const report = await api.completeSession(session.id);
+      let afterProgress: ProgressResponse | null = null;
+      try {
+        afterProgress = await api.getProgress();
+        queryClient.setQueryData(["progress"], afterProgress);
+      } catch {
+        afterProgress = null;
+      }
+
+      setProgressDelta(diffProgress(beforeProgress, afterProgress));
       setCompletedReport(report);
       setFinishOpen(false);
       void queryClient.invalidateQueries({ queryKey: ["sessions"] });
@@ -434,88 +454,64 @@ export function LiveInterviewPage() {
     );
   }
 
-  // --- HONEST REPORT SUMMARY AFTER COMPLETION (Phase 5 builds full Reward celebration) ---
+  // --- REAL REWARD CELEBRATION + STUDY HELPER AFTER COMPLETION ---
   if (completedReport) {
     return (
       <div className="flex min-h-dvh flex-col bg-[var(--g-bg)] text-[var(--g-ink)]">
-        <header className="pt-safe border-b border-[var(--g-border)] px-4 py-3 sm:px-8">
+        <header className="pt-safe border-b border-[var(--g-border)] px-4 py-2 sm:px-8">
           <div className="mx-auto flex max-w-2xl items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 bg-[var(--g-green)] px-2.5 py-1 text-xs font-extrabold text-[var(--g-on-bright-fill)]">
-              <Check className="h-3.5 w-3.5" strokeWidth={3} />
-              <span>Round completed</span>
-            </span>
-            <Link to="/home" className="text-xs font-bold text-[var(--g-ink-muted)] hover:text-[var(--g-ink)]">
-              Home
+            <Link
+              to="/home"
+              className="inline-flex min-h-11 items-center gap-1.5 text-xs font-bold text-[var(--g-ink-muted)] hover:text-[var(--g-ink)]"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>Home</span>
+            </Link>
+            <Link
+              to="/map"
+              className="inline-flex min-h-11 items-center text-xs font-bold text-[var(--g-blue-text)] hover:underline"
+            >
+              Learning map
             </Link>
           </div>
         </header>
 
-        <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 py-6 sm:px-6">
-          <h1 className="arena-display text-[clamp(1.85rem,8vw,3rem)] text-[var(--g-ink)]">
-            {session.topic}
-          </h1>
+        <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-6 px-4 py-5 sm:px-6 sm:py-7">
+          <RewardCelebration
+            topic={session.topic}
+            report={completedReport}
+            delta={progressDelta}
+            footerActions={
+              <div className="flex flex-wrap gap-2.5">
+                {completedReport.nextTopic ? (
+                  <Link
+                    to="/learn"
+                    onClick={() => setDraftTopic(completedReport.nextTopic ?? "")}
+                    className="w-full sm:w-auto"
+                  >
+                    <GameButton variant="blue" size="lg" fullWidth>
+                      <span>Next: {completedReport.nextTopic}</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </GameButton>
+                  </Link>
+                ) : (
+                  <Link to="/home" className="w-full sm:w-auto">
+                    <GameButton variant="blue" size="lg" fullWidth>
+                      <span>Back to home</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </GameButton>
+                  </Link>
+                )}
+                <Link to="/revise" className="w-full sm:w-auto">
+                  <GameButton variant="neutral" size="lg" fullWidth>
+                    <span>Revision quests</span>
+                  </GameButton>
+                </Link>
+              </div>
+            }
+          />
 
-          <div className="flex flex-col gap-3">
-            {completedReport.concepts.map((c) => {
-              const borderCls =
-                c.state === "UNDERSTOOD"
-                  ? "border-[var(--g-green)]"
-                  : c.state === "TAKING_SHAPE"
-                    ? "border-[var(--g-yellow)]"
-                    : "border-[var(--g-coral)]";
-              const labelText =
-                c.state === "UNDERSTOOD"
-                  ? "Understood"
-                  : c.state === "TAKING_SHAPE"
-                    ? "Taking shape"
-                    : "Revisit";
-              return (
-                <div
-                  key={c.name}
-                  className={cn("border-l-4 bg-[var(--g-surface)] p-4", borderCls)}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-sm font-extrabold text-[var(--g-ink)]">{c.name}</p>
-                    <span className="text-xs font-bold text-[var(--g-ink-muted)]">
-                      {labelText}
-                    </span>
-                  </div>
-                  {c.evidence && (
-                    <p className="mt-2 text-sm font-semibold leading-relaxed text-[var(--g-ink)]">
-                      &ldquo;{c.evidence}&rdquo;
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          {completedReport.recallQuestions.length > 0 && (
-            <div className="border-t border-[var(--g-border)] pt-4">
-              <h2 className="arena-label text-xs text-[var(--g-ink-muted)]">
-                Recall questions
-              </h2>
-              <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5 text-sm font-medium text-[var(--g-ink)]">
-                {completedReport.recallQuestions.map((q, idx) => (
-                  <li key={idx}>{q}</li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          <div className="flex flex-wrap gap-2.5 pt-2">
-            <Link to="/home" className="w-full sm:w-auto">
-              <GameButton variant="blue" size="lg" fullWidth>
-                <span>Back to home</span>
-                <ArrowRight className="h-4 w-4" />
-              </GameButton>
-            </Link>
-            <Link to="/learn" className="w-full sm:w-auto">
-              <GameButton variant="neutral" size="lg" fullWidth>
-                <span>{completedReport.nextTopic ? `Next: ${completedReport.nextTopic}` : "Start a new path"}</span>
-              </GameButton>
-            </Link>
-          </div>
+          <StudyHelperPanel sessionId={session.id} topic={session.topic} />
         </main>
       </div>
     );
@@ -615,21 +611,28 @@ export function LiveInterviewPage() {
       <main ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
         <div className="mx-auto flex w-full max-w-2xl flex-col gap-3.5 px-4 py-3.5 sm:gap-4 sm:px-6 sm:py-5">
           {/* Plain concepts strip — ZERO states/verdicts during interview */}
-          {session.concepts.length > 0 && (
-            <ul
-              aria-label="Concepts"
-              className="flex flex-wrap items-baseline gap-x-4 gap-y-2 text-xs font-bold text-[var(--g-ink-muted)] sm:text-sm"
-            >
-              {session.concepts.map((concept) => (
-                <li
-                  key={concept}
-                  className={cn(concept === activeConcept && "concept-active")}
-                >
-                  {concept}
-                </li>
-              ))}
-            </ul>
-          )}
+          <div className="flex flex-wrap items-center gap-3">
+            {session.mode === "TEACH" && (
+              <span className="inline-block bg-[var(--g-yellow)] px-2 py-0.5 text-[11px] font-extrabold text-[var(--g-on-bright-fill)]">
+                Teach it back
+              </span>
+            )}
+            {session.concepts.length > 0 && (
+              <ul
+                aria-label="Concepts"
+                className="flex flex-wrap items-baseline gap-x-4 gap-y-2 text-xs font-bold text-[var(--g-ink-muted)] sm:text-sm"
+              >
+                {session.concepts.map((concept) => (
+                  <li
+                    key={concept}
+                    className={cn(concept === activeConcept && "concept-active")}
+                  >
+                    {concept}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
 
           {/* Last turn reply & neutral feedback */}
           {lastTurn && (

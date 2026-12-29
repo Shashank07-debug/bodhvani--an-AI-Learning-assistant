@@ -49,3 +49,9 @@ Items discovered while integrating against `api-docs.json` and reading the backe
 
 13. **`SecurityConfig.filterChain` defines `CorsConfigurationSource` without `.cors(...)` + single-origin only**
     - `SecurityConfig.java` exposes a `@Bean CorsConfigurationSource` using `List.of(origin)` (single `FRONTEND_ORIGIN` value, not comma-separated), and `filterChain` omits `.cors(Customizer.withDefaults())` (no `WebMvcConfigurer` found). Verify live cross-origin preflight requests from your deployed frontend origin and local `http://localhost:5173` before demo day.
+
+14. **`POST /api/documents` returns `jobId: null` for `.txt` and `.md` uploads**
+    - `DocumentService.java` returns `new DocumentTextResponse(null, "completed", text)` for immediate TXT/MD parsing. Frontend Zod schema updated to accept `jobId: string | null | undefined`.
+
+15. **No `POST /api/auth/register` or password-based sign-up endpoint**
+    - `AuthController` supports Google Identity Services (`POST /api/auth/google`), which automatically creates a new `Profile` on first sign-in (`JwtService.tokenFor` uses `findByEmail().orElseGet(...)`). Frontend provides both **Log in** (`/login`) and **Sign up** (`/signup`) views sharing the Google flow honestly without faking separate email/password accounts.

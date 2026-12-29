@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc" aria-label="Animated Bodhvani title with a live voice waveform and 11 Indian language scripts cycling">
+<title id="title">BODHVANI — voice-first learning</title>
+<desc id="desc">A bold animated BODHVANI wordmark, moving voice waveform and rotating language scripts.</desc>
+<rect width="1200" height="520" fill="#0C0E14"/>
+<path d="M48 62H1152M48 458H1152" stroke="#2B3142" stroke-width="2"/>
+<text x="62" y="112" fill="#FFC531" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="5">VOICE / THINK / UNDERSTAND</text>
+<g font-family="Arial,sans-serif" font-size="126" font-weight="900" letter-spacing="-5" fill="#F5F7FA">
+  <text x="55" y="270">BODHVANI</text>
+  <animateTransform attributeName="transform" type="translate" values="0 0;0 -5;0 0" dur="4s" repeatCount="indefinite"/>
+</g>
+<rect x="62" y="302" width="1076" height="2" fill="#2B3142"/>
+<g transform="translate(65 370)" fill="none" stroke="#2B59FF" stroke-width="7" stroke-linecap="square">
+  <path d="M0 0V-15"><animate attributeName="d" values="M0 0V-15;M0 0V-38;M0 0V-15" dur="1.1s" repeatCount="indefinite"/></path>
+  <path d="M28 0V-32"><animate attributeName="d" values="M28 0V-32;M28 0V-8;M28 0V-32" dur=".85s" repeatCount="indefinite"/></path>
+  <path d="M56 0V-58"><animate attributeName="d" values="M56 0V-58;M56 0V-22;M56 0V-58" dur="1.25s" repeatCount="indefinite"/></path>
+  <path d="M84 0V-24"><animate attributeName="d" values="M84 0V-24;M84 0V-52;M84 0V-24" dur=".9s" repeatCount="indefinite"/></path>
+  <path d="M112 0V-45"><animate attributeName="d" values="M112 0V-45;M112 0V-12;M112 0V-45" dur="1.05s" repeatCount="indefinite"/></path>
+  <path d="M140 0V-62"><animate attributeName="d" values="M140 0V-62;M140 0V-30;M140 0V-62" dur="1.2s" repeatCount="indefinite"/></path>
+  <path d="M168 0V-28"><animate attributeName="d" values="M168 0V-28;M168 0V-55;M168 0V-28" dur=".95s" repeatCount="indefinite"/></path>
+  <path d="M196 0V-48"><animate attributeName="d" values="M196 0V-48;M196 0V-16;M196 0V-48" dur="1.15s" repeatCount="indefinite"/></path>
+  <path d="M224 0V-20"><animate attributeName="d" values="M224 0V-20;M224 0V-44;M224 0V-20" dur=".8s" repeatCount="indefinite"/></path>
+  <path d="M252 0V-56"><animate attributeName="d" values="M252 0V-56;M252 0V-18;M252 0V-56" dur="1.05s" repeatCount="indefinite"/></path>
+  <path d="M280 0V-34"><animate attributeName="d" values="M280 0V-34;M280 0V-60;M280 0V-34" dur=".9s" repeatCount="indefinite"/></path>
+  <path d="M308 0V-18"><animate attributeName="d" values="M308 0V-18;M308 0V-42;M308 0V-18" dur="1.1s" repeatCount="indefinite"/></path>
+</g>
+<g font-family="Arial,sans-serif" font-size="38" font-weight="700" text-anchor="middle">
+  <text x="820" y="385" fill="#F5F7FA" opacity="1">English<animate attributeName="opacity" values="1;0;0;0;0;0;0;0;0;0;0;1" keyTimes="0;.08;.09;.17;.18;.26;.27;.35;.36;.44;.45;1" dur="11s" repeatCount="indefinite"/></text>
+  <text x="820" y="385" fill="#F5F7FA" opacity="0">हिन्दी<animate attributeName="opacity" values="0;1;0;0;0;0;0;0;0;0;0;0" keyTimes="0;.08;.17;.18;.26;.27;.35;.36;.44;.45;.53;1" dur="11s" repeatCount="indefinite"/></text>
+  <text x="820" y="385" fill="#F5F7FA" opacity="0">मराठी<animate attributeName="opacity" values="0;0;1;0;0;0;0;0;0;0;0" keyTimes="0;.08;.17;.26;.27;.35;.36;.44;.45;.53;1" dur="11s" repeatCount="indefinite"/></text>
+  <text x="820" y="385" fill="#F5F7FA" opacity="0">বাংলা<animate attributeName="opacity" values="0;0;0;1;0;0;0;0;0;0;0" keyTimes="0;.17;.26;.35;.36;.44;.45;.53;.62;.71;1" dur="11s" repeatCount="indefinite"/></text>
+  <text x="820" y="385" fill="#F5F7FA" opacity="0">தமிழ்<animate attributeName="opacity" values="0;0;0;0;1;0;0;0;0;0;0" keyTimes="0;.26;.35;.44;.45;.53;.62;.71;.8;.89;1" dur="11s" repeatCount="indefinite"/></text>
+  <text x="820" y="385" fill="#F5F7FA" opacity="0">తెలుగు<animate attributeName="opacity" values="0;0;0;0;0;1;0;0;0;0;0" keyTimes="0;.35;.44;.53;.62;.71;.8;.89;.94;.97;1" dur="11s" repeatCount="indefinite"/></text>
+  <text x="820" y="385" fill="#F5F7FA" opacity="0">ಕನ್ನಡ<animate attributeName="opacity" values="0;0;0;0;0;0;1;0;0;0;0" keyTimes="0;.44;.53;.62;.71;.8;.89;.94;.97;.99;1" dur="11s" repeatCount="indefinite"/></text>
+  <text x="820" y="385" fill="#F5F7FA" opacity="0">മലയാളം<animate attributeName="opacity" values="0;0;0;0;0;0;0;1;0;0;0" keyTimes="0;.53;.62;.71;.8;.89;.94;.97;.99;1" dur="11s" repeatCount="indefinite"/></text>
+  <text x="820" y="385" fill="#F5F7FA" opacity="0">ગુજરાતી<animate attributeName="opacity" values="0;0;0;0;0;0;0;0;1;0;0" keyTimes="0;.62;.71;.8;.89;.94;.97;.99;1" dur="11s" repeatCount="indefinite"/></text>
+  <text x="820" y="385" fill="#F5F7FA" opacity="0">ਪੰਜਾਬੀ<animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;1;0" keyTimes="0;.71;.8;.89;.94;.97;.99;1" dur="11s" repeatCount="indefinite"/></text>
+  <text x="820" y="385" fill="#F5F7FA" opacity="0">ଓଡ଼ିଆ<animate attributeName="opacity" values="0;0;0;0;0;0;0;0;0;0;1" keyTimes="0;.8;.89;.94;.97;.99;1" dur="11s" repeatCount="indefinite"/></text>
+</g>
+<text x="62" y="435" fill="#9BA3B5" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3">11 LANGUAGE OPTIONS  /  ONE LEARNING SPACE</text>
+<rect x="1065" y="416" width="73" height="8" fill="#2FA84F"/>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc" aria-label="Animated code explorer illustration with an unfolding file tree, typed documentation and a self-drawing architecture diagram">
+<title id="title">Codebase explorer</title>
+<desc id="desc">A file tree expands, documentation lines type into view and a small node diagram draws itself.</desc>
+<rect width="1200" height="500" fill="#0C0E14"/>
+<text x="54" y="58" fill="#FFC531" font-family="Arial,sans-serif" font-size="16" font-weight="800" letter-spacing="4">CODEBASE EXPLORER / LIVE ANALYSIS</text>
+<rect x="45" y="90" width="340" height="350" fill="#151822" stroke="#434C66" stroke-width="2"/>
+<rect x="45" y="90" width="340" height="44" fill="#1D212E"/>
+<text x="65" y="118" fill="#F5F7FA" font-family="Arial,sans-serif" font-size="16" font-weight="800">REPOSITORY TREE</text>
+<g font-family="monospace" font-size="17" fill="#F5F7FA">
+  <text x="72" y="176">▾ src/</text>
+  <text x="102" y="216" fill="#2FA84F">▾ components/</text>
+  <text x="132" y="254" fill="#9BA3B5">Button.tsx</text>
+  <text x="132" y="290" fill="#9BA3B5">Panel.tsx</text>
+  <text x="102" y="330" fill="#2B59FF">▾ lib/</text>
+  <text x="132" y="366" fill="#9BA3B5">client.ts</text>
+  <text x="72" y="407" fill="#FFC531">package.json</text>
+  <g opacity="0">
+    <animate attributeName="opacity" values="0;1;1" keyTimes="0;.35;1" dur="4s" repeatCount="indefinite"/>
+    <rect x="60" y="192" width="300" height="190" fill="none" stroke="#2B59FF" stroke-width="2" stroke-dasharray="5 7"/>
+  </g>
+</g>
+<rect x="420" y="90" width="430" height="350" fill="#151822" stroke="#434C66" stroke-width="2"/>
+<rect x="420" y="90" width="430" height="44" fill="#1D212E"/>
+<text x="440" y="118" fill="#F5F7FA" font-family="Arial,sans-serif" font-size="16" font-weight="800">GENERATED EXPLANATION</text>
+<g font-family="monospace" font-size="16" fill="#F5F7FA">
+  <text x="448" y="180"># Request lifecycle</text>
+  <rect x="448" y="202" width="0" height="9" fill="#2B59FF"><animate attributeName="width" values="0;340;340;0" keyTimes="0;.35;.8;1" dur="5s" repeatCount="indefinite"/></rect>
+  <rect x="448" y="232" width="0" height="9" fill="#2FA84F"><animate attributeName="width" values="0;285;285;0" keyTimes="0;.4;.8;1" dur="5s" repeatCount="indefinite"/></rect>
+  <rect x="448" y="262" width="0" height="9" fill="#FFC531"><animate attributeName="width" values="0;360;360;0" keyTimes="0;.45;.8;1" dur="5s" repeatCount="indefinite"/></rect>
+  <rect x="448" y="292" width="0" height="9" fill="#FF6257"><animate attributeName="width" values="0;240;240;0" keyTimes="0;.5;.8;1" dur="5s" repeatCount="indefinite"/></rect>
+  <text x="448" y="350" fill="#9BA3B5">Trace files. Follow the flow.</text>
+  <text x="448" y="380" fill="#9BA3B5">Understand the implementation.</text>
+</g>
+<rect x="885" y="90" width="270" height="350" fill="#151822" stroke="#434C66" stroke-width="2"/>
+<rect x="885" y="90" width="270" height="44" fill="#1D212E"/>
+<text x="905" y="118" fill="#F5F7FA" font-family="Arial,sans-serif" font-size="16" font-weight="800">FLOW MAP</text>
+<g fill="none" stroke="#2B59FF" stroke-width="3" stroke-dasharray="120" stroke-dashoffset="120">
+  <path d="M950 200H1090V270H950V340H1090">
+    <animate attributeName="stroke-dashoffset" values="120;0;0" keyTimes="0;.6;1" dur="4.5s" repeatCount="indefinite"/>
+  </path>
+</g>
+<g fill="#2B59FF">
+  <rect x="930" y="180" width="40" height="40"/>
+  <rect x="1070" y="250" width="40" height="40"/>
+  <rect x="930" y="320" width="40" height="40"/>
+</g>
+<g fill="#F5F7FA" font-family="Arial,sans-serif" font-size="14" font-weight="700">
+  <text x="922" y="166">UI</text><text x="1062" y="236">API</text><text x="916" y="386">DATA</text>
+</g>
+</svg>

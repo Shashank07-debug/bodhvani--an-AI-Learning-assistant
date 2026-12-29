@@ -5,7 +5,10 @@ import { Flip } from "gsap/Flip";
 import {
   ChevronDown,
   Code2,
+  Download,
+  Globe,
   Home,
+  Map as MapIcon,
   MessageSquareText,
   Moon,
   PlusCircle,
@@ -14,6 +17,7 @@ import {
   User,
   WifiOff,
 } from "lucide-react";
+import { AccountControls } from "@/components/auth/AccountControls";
 import { BrandLogo } from "@/components/game/BrandLogo";
 import { LanguagePickerSheet } from "@/components/LanguagePickerSheet";
 import { Button } from "@/components/ui/button";
@@ -38,8 +42,44 @@ const PRIMARY_NAV: readonly NavItem[] = [
 
 const CREATE_NAV: readonly NavItem[] = [
   { to: "/learn", label: "Start a new path", icon: PlusCircle },
+  { to: "/map", label: "Learning map", icon: MapIcon },
   { to: "/codebase", label: "Code explorer", icon: Code2 },
 ];
+
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
+function usePwaInstall() {
+  const [deferred, setDeferred] = React.useState<BeforeInstallPromptEvent | null>(null);
+
+  React.useEffect(() => {
+    const onPrompt = (e: Event) => {
+      e.preventDefault();
+      setDeferred(e as BeforeInstallPromptEvent);
+    };
+    const onInstalled = () => setDeferred(null);
+    window.addEventListener("beforeinstallprompt", onPrompt);
+    window.addEventListener("appinstalled", onInstalled);
+    return () => {
+      window.removeEventListener("beforeinstallprompt", onPrompt);
+      window.removeEventListener("appinstalled", onInstalled);
+    };
+  }, []);
+
+  const install = async () => {
+    if (!deferred) return;
+    await deferred.prompt();
+    try {
+      await deferred.userChoice;
+    } finally {
+      setDeferred(null);
+    }
+  };
+
+  return { canInstall: Boolean(deferred), install };
+}
 
 function useOnlineStatus(): boolean {
   const [online, setOnline] = React.useState(() =>
@@ -66,6 +106,7 @@ export function AppShell() {
   const language = useAppStore((s) => s.language);
   const setLanguage = useAppStore((s) => s.setLanguage);
   const online = useOnlineStatus();
+  const { canInstall, install } = usePwaInstall();
   const [langOpen, setLangOpen] = React.useState(false);
 
   const location = useLocation();
@@ -140,6 +181,12 @@ export function AppShell() {
       ref={shellRef}
       className="flex min-h-dvh w-full flex-col bg-[var(--g-bg)] text-[var(--g-ink)] lg:flex-row"
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-[3px] focus:bg-[var(--g-yellow)] focus:px-4 focus:py-2 focus:text-sm focus:font-extrabold focus:text-[var(--g-on-bright-fill)]"
+      >
+        Skip to main content
+      </a>
       {/* Desktop sharp arena left rail */}
       <aside
         aria-label="Primary navigation"
@@ -229,8 +276,19 @@ export function AppShell() {
           })}
         </nav>
 
-        {/* Bottom utility row: language + theme */}
-        <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--g-border)] pt-3.5">
+        {/* Bottom utility row: optional install, language + theme */}
+        <div className="mt-4 flex flex-col gap-2 border-t border-[var(--g-border)] pt-3.5">
+          {canInstall && (
+            <button
+              type="button"
+              onClick={() => void install()}
+              className="ui-transition flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-[var(--g-blue)] bg-[var(--g-blue-soft)] px-3 text-xs font-extrabold text-[var(--g-blue-text)] hover:bg-[var(--g-blue)] hover:text-white"
+            >
+              <Download className="h-4 w-4 shrink-0" />
+              <span>Install app</span>
+            </button>
+          )}
+          <div className="flex items-center justify-between gap-2">
           <button
             type="button"
             onClick={() => setLangOpen(true)}
@@ -248,26 +306,29 @@ export function AppShell() {
           >
             {theme === "dark" ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
           </Button>
+          </div>
         </div>
       </aside>
 
       {/* Main content column */}
       <div className="flex min-w-0 flex-1 flex-col">
         {/* Compact mobile top bar designed for 360px width */}
-        <header className="pt-safe sticky top-0 z-30 flex min-h-13 items-center justify-between gap-2 border-b border-[var(--g-border)] bg-[var(--g-bg)] px-3 py-1 lg:hidden">
+        <header className="pt-safe sticky top-0 z-30 flex min-h-13 items-center justify-between gap-1.5 border-b border-[var(--g-border)] bg-[var(--g-bg)] px-3 py-1 lg:hidden">
           <NavLink to="/home" onClick={captureNavFlip} className="flex min-h-11 shrink-0 items-center">
-            <BrandLogo />
+            <BrandLogo compact className="sm:hidden" />
+            <BrandLogo className="hidden sm:inline-flex" />
           </NavLink>
 
           <div className="flex min-w-0 items-center gap-1.5">
             <button
               type="button"
               onClick={() => setLangOpen(true)}
-              className="ui-transition inline-flex min-h-11 max-w-28 cursor-pointer items-center gap-1 rounded-[3px] border border-[var(--g-border-lip)] bg-[var(--g-surface)] px-2.5 text-xs font-bold text-[var(--g-ink)] hover:border-[var(--g-ink)] sm:text-sm"
+              className="ui-transition inline-flex min-h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-[3px] border border-[var(--g-border-lip)] bg-[var(--g-surface)] text-[var(--g-ink)] hover:border-[var(--g-ink)] sm:w-auto sm:gap-1 sm:px-2.5 sm:text-sm sm:font-bold"
               aria-label={`Change language, current ${langOption.englishName}`}
             >
-              <span className="truncate">{langOption.nativeName}</span>
-              <ChevronDown className="h-3.5 w-3.5 shrink-0 text-[var(--g-ink-muted)]" />
+              <Globe className="h-4 w-4 shrink-0 sm:hidden" />
+              <span className="hidden max-w-24 truncate sm:inline">{langOption.nativeName}</span>
+              <ChevronDown className="hidden h-3.5 w-3.5 shrink-0 text-[var(--g-ink-muted)] sm:inline" />
             </button>
             <Button
               variant="outline"
@@ -277,7 +338,19 @@ export function AppShell() {
             >
               {theme === "dark" ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
             </Button>
+            <AccountControls
+              canInstall={canInstall}
+              onInstall={() => void install()}
+            />
           </div>
+        </header>
+
+        {/* Slim desktop top utility bar with Account Controls */}
+        <header className="sticky top-0 z-30 hidden min-h-14 items-center justify-end gap-2 border-b border-[var(--g-border)] bg-[var(--g-bg)] px-6 lg:flex lg:px-10">
+          <AccountControls
+            canInstall={canInstall}
+            onInstall={() => void install()}
+          />
         </header>
 
         {!online && (
@@ -292,8 +365,10 @@ export function AppShell() {
         )}
 
         <main
+          id="main-content"
+          tabIndex={-1}
           className={cn(
-            "mx-auto flex w-full flex-1 flex-col px-4 pt-4 pb-24 sm:px-6 sm:pt-6 lg:px-10 lg:pt-8 lg:pb-10",
+            "mx-auto flex w-full flex-1 flex-col px-4 pt-4 pb-24 outline-none sm:px-6 sm:pt-6 lg:px-10 lg:pt-8 lg:pb-10",
             location.pathname === "/codebase" ? "max-w-5xl" : "max-w-3xl",
           )}
         >

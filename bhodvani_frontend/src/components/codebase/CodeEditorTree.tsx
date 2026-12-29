@@ -26,6 +26,7 @@ export function CodeEditorTree({
   className,
 }: CodeEditorTreeProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
   const scanLineRef = useRef<HTMLDivElement | null>(null);
   const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
   const [revealedCount, setRevealedCount] = useState(0);
@@ -81,29 +82,47 @@ export function CodeEditorTree({
     return flatRows.slice(0, revealedCount);
   }, [flatRows, revealedCount]);
 
-  // Horizontal scan line sweep while backend is actively working
+  // Horizontal scan line sweep matched to real viewport height while backend works
   useEffect(() => {
     const line = scanLineRef.current;
     const root = rootRef.current;
-    if (!line || !root || !scanning) return;
+    const viewport = viewportRef.current;
+    if (!line || !root || !viewport || !scanning) return;
 
     const mm = gsap.matchMedia();
+    let tween: gsap.core.Tween | null = null;
+
+    const runSweep = () => {
+      tween?.kill();
+      const travel = Math.max(120, viewport.clientHeight - 4);
+      tween = gsap.fromTo(
+        line,
+        { y: 0, opacity: 0.95 },
+        {
+          y: travel,
+          duration: 2.1,
+          ease: "none",
+          repeat: -1,
+        },
+      );
+    };
+
     const ctx = gsap.context(() => {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          line,
-          { yPercent: 0, opacity: 1 },
-          {
-            yPercent: 2400,
-            duration: 2.2,
-            ease: "none",
-            repeat: -1,
-          },
-        );
+        runSweep();
       });
     }, root);
 
+    const ro = new ResizeObserver(() => {
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        runSweep();
+      }
+    });
+    ro.observe(viewport);
+
     return () => {
+      ro.disconnect();
+      tween?.kill();
       mm.revert();
       ctx.revert();
     };
@@ -143,7 +162,10 @@ export function CodeEditorTree({
       </div>
 
       {/* Tree viewport with flat scan line overlay while backend works */}
-      <div className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 font-mono text-xs">
+      <div
+        ref={viewportRef}
+        className="relative min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 font-mono text-xs"
+      >
         {scanning && (
           <div
             ref={scanLineRef}

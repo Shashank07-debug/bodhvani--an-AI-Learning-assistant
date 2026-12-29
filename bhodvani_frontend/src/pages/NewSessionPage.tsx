@@ -10,6 +10,7 @@ import {
   LogIn,
   Play,
 } from "lucide-react";
+import { DocumentUploadField } from "@/components/documents/DocumentUploadField";
 import { GameButton } from "@/components/game/GameButton";
 import { LanguagePickerSheet } from "@/components/LanguagePickerSheet";
 import { Input } from "@/components/ui/input";
@@ -223,6 +224,16 @@ export function NewSessionPage() {
             rows={4}
             placeholder="Paste textbook paragraphs, key points, or syllabus notes."
             disabled={!isAuthenticated || submitting}
+          />
+          <DocumentUploadField
+            language={language}
+            disabled={!isAuthenticated || submitting}
+            onTextReady={(text, name) => {
+              setNotes(text);
+              if (!topic.trim()) {
+                setTopic(name.replace(/\.[^.]+$/, "").slice(0, MAX_TOPIC));
+              }
+            }}
           />
         </div>
 

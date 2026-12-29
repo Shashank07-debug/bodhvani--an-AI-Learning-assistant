@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import {
   buildHomePathNodes,
+  decodeGoogleIdTokenClaims,
   decodeJwtExpirySeconds,
+  getInitialFromEmail,
   isTokenExpired,
   sanitizeReturnTo,
 } from "@/lib/auth";
@@ -30,6 +32,7 @@ describe("auth helpers", () => {
     expect(sanitizeReturnTo("https://evil.com")).toBe("/home");
     expect(sanitizeReturnTo("//evil.com")).toBe("/home");
     expect(sanitizeReturnTo("/login?x=1")).toBe("/home");
+    expect(sanitizeReturnTo("/signup?x=1")).toBe("/home");
   });
 
   it("builds honest Home path nodes with unnamed locked future slots", () => {
@@ -68,5 +71,36 @@ describe("auth helpers", () => {
     ]);
     expect(nodes[1]?.meta).toBe("Day 1 review");
     expect(nodes[3]?.title).toBe("");
+  });
+
+  it("decodes Google ID token display email and HTTPS picture safely", () => {
+    const valid = makeJwt({
+      email: "learner@example.com",
+      picture: "https://lh3.googleusercontent.com/a/photo",
+    });
+    expect(decodeGoogleIdTokenClaims(valid)).toEqual({
+      email: "learner@example.com",
+      picture: "https://lh3.googleusercontent.com/a/photo",
+    });
+
+    const insecure = makeJwt({
+      email: "learner@example.com",
+      picture: "javascript:alert(1)",
+    });
+    expect(decodeGoogleIdTokenClaims(insecure)).toEqual({
+      email: "learner@example.com",
+      picture: null,
+    });
+    expect(decodeGoogleIdTokenClaims("not-a-jwt")).toEqual({
+      email: null,
+      picture: null,
+    });
+  });
+
+  it("returns uppercase initial from email or U fallback", () => {
+    expect(getInitialFromEmail("ananya@bodhvani.in")).toBe("A");
+    expect(getInitialFromEmail("  rahul@example.com")).toBe("R");
+    expect(getInitialFromEmail("")).toBe("U");
+    expect(getInitialFromEmail(null)).toBe("U");
   });
 });

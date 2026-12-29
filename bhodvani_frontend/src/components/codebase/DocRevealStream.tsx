@@ -127,20 +127,22 @@ export function DocRevealStream({
     const intervalMs = totalUnits > 600 ? 28 : 34;
 
     const id = window.setInterval(() => {
-      setRevealedUnits((prev) => {
-        const next = Math.min(totalUnits, prev + step);
-        const pct = totalUnits > 0 ? Math.round((next / totalUnits) * 100) : 100;
-        onProgressRef.current?.(pct);
-        if (next >= totalUnits && !finishedRef.current) {
-          finishedRef.current = true;
-          window.setTimeout(() => onFinishedRef.current?.(), 0);
-        }
-        return next;
-      });
+      setRevealedUnits((prev) => Math.min(totalUnits, prev + step));
     }, intervalMs);
 
     return () => window.clearInterval(id);
   }, [blocks.length, paused, revealedUnits, totalUnits]);
+
+  // Notify parent outside the state updater so React never warns
+  useEffect(() => {
+    if (blocks.length === 0 || totalUnits === 0) return;
+    const pct = Math.min(100, Math.round((revealedUnits / totalUnits) * 100));
+    onProgressRef.current?.(pct);
+    if (revealedUnits >= totalUnits && !finishedRef.current) {
+      finishedRef.current = true;
+      onFinishedRef.current?.();
+    }
+  }, [blocks.length, revealedUnits, totalUnits]);
 
   // Auto-scroll only when enabled (immediately yields to manual user scroll)
   useEffect(() => {

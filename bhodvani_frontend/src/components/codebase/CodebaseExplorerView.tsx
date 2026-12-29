@@ -96,6 +96,7 @@ export function CodebaseExplorerView({
   const [revealPct, setRevealPct] = useState(0);
   const [revealComplete, setRevealComplete] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState<string | null>(null);
 
   const rootRef = useRef<HTMLDivElement | null>(null);
   const headerRef = useRef<HTMLDivElement | null>(null);
@@ -183,12 +184,13 @@ export function CodebaseExplorerView({
 
   const handleCopy = async () => {
     if (!markdown) return;
+    setCopyError(null);
     try {
       await navigator.clipboard.writeText(markdown);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Clipboard blocked — ignore quietly
+      setCopyError("Clipboard permission blocked. Use Download .md instead.");
     }
   };
 
@@ -584,15 +586,22 @@ export function CodebaseExplorerView({
                 <span className="text-[var(--g-ink-muted)]">{filesSkipped} skipped</span>
               </div>
 
-              <div className="flex items-center gap-2">
-                <GameButton variant="neutral" size="sm" onClick={handleCopy}>
-                  {copied ? <Check className="h-3.5 w-3.5 text-[var(--g-green-text)]" /> : <Copy className="h-3.5 w-3.5" />}
-                  <span>{copied ? "Copied" : "Copy .md"}</span>
-                </GameButton>
-                <GameButton variant="green" size="sm" onClick={handleDownload}>
-                  <Download className="h-3.5 w-3.5" />
-                  <span>Download .md</span>
-                </GameButton>
+              <div className="flex flex-col items-end gap-1">
+                <div className="flex items-center gap-2">
+                  <GameButton variant="neutral" size="sm" onClick={handleCopy}>
+                    {copied ? <Check className="h-3.5 w-3.5 text-[var(--g-green-text)]" /> : <Copy className="h-3.5 w-3.5" />}
+                    <span>{copied ? "Copied" : "Copy .md"}</span>
+                  </GameButton>
+                  <GameButton variant="green" size="sm" onClick={handleDownload}>
+                    <Download className="h-3.5 w-3.5" />
+                    <span>Download .md</span>
+                  </GameButton>
+                </div>
+                {copyError && (
+                  <p role="alert" className="text-[11px] font-bold text-[var(--g-coral-text)]">
+                    {copyError}
+                  </p>
+                )}
               </div>
             </div>
           )}
