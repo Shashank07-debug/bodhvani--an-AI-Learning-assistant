@@ -40,6 +40,7 @@ export default defineConfig({
         // Precache only the lean app shell & icons — NEVER the ~3.5 MB lazy Mermaid/diagram chunks.
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
         globIgnores: [
+          "**/og-image.png",
           "**/mermaid*.js",
           "**/cytoscape*.js",
           "**/cynefin*.js",

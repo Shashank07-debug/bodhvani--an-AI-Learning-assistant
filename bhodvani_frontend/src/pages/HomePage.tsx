@@ -492,7 +492,7 @@ export function HomePage() {
       {/* Thumb-reach primary actions */}
       <div className="flex w-full flex-col gap-2.5 sm:max-w-lg sm:flex-row">
         {activeSession ? (
-          <Link to="/learn" className="w-full sm:w-auto">
+          <Link to={`/interview/${activeSession.id}`} className="w-full sm:w-auto">
             <GameButton variant="blue" size="lg" fullWidth>
               <span className="truncate">Continue: {activeSession.topic}</span>
               <ArrowRight className="h-4 w-4 shrink-0" />

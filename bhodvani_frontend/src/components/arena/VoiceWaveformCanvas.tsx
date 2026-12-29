@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 export interface VoiceWaveformCanvasProps {
   active: boolean;
   processing?: boolean;
+  externalStream?: MediaStream | null;
   className?: string;
   heightClassName?: string;
   ariaLabel?: string;
@@ -21,6 +22,7 @@ export interface VoiceWaveformCanvasProps {
 export function VoiceWaveformCanvas({
   active,
   processing = false,
+  externalStream,
   className,
   heightClassName = "h-28 sm:h-36",
   ariaLabel = "Voice waveform",
@@ -44,15 +46,16 @@ export function VoiceWaveformCanvas({
   processingRef.current = processing;
   onMicErrorRef.current = onMicError;
 
-  // Start / stop local microphone ONLY when user toggles `active`
+  // Attach external stream (single mic prompt!) or open local mic when `active` is true
   useEffect(() => {
     let cancelled = false;
+    let ownsStream = false;
 
     const cleanup = () => {
-      if (streamRef.current) {
+      if (ownsStream && streamRef.current) {
         streamRef.current.getTracks().forEach((t) => t.stop());
-        streamRef.current = null;
       }
+      streamRef.current = null;
       if (audioCtxRef.current) {
         audioCtxRef.current.close().catch(() => {});
         audioCtxRef.current = null;
@@ -63,6 +66,32 @@ export function VoiceWaveformCanvas({
 
     if (!active) {
       cleanup();
+      return cleanup;
+    }
+
+    const connectStream = (stream: MediaStream) => {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext })
+          .webkitAudioContext;
+      const ctx = new AudioCtx();
+      const source = ctx.createMediaStreamSource(stream);
+      const analyser = ctx.createAnalyser();
+      analyser.fftSize = 256;
+      analyser.smoothingTimeConstant = 0.72;
+      source.connect(analyser);
+
+      streamRef.current = stream;
+      audioCtxRef.current = ctx;
+      analyserRef.current = analyser;
+      freqBufRef.current = new Uint8Array(new ArrayBuffer(analyser.frequencyBinCount));
+    };
+
+    // If caller passes a MediaStream (e.g. from MediaRecorder), reuse it directly
+    if (externalStream !== undefined) {
+      if (externalStream) {
+        connectStream(externalStream);
+      }
       return cleanup;
     }
 
@@ -88,21 +117,8 @@ export function VoiceWaveformCanvas({
           stream.getTracks().forEach((t) => t.stop());
           return;
         }
-        const AudioCtx =
-          window.AudioContext ||
-          (window as unknown as { webkitAudioContext: typeof AudioContext })
-            .webkitAudioContext;
-        const ctx = new AudioCtx();
-        const source = ctx.createMediaStreamSource(stream);
-        const analyser = ctx.createAnalyser();
-        analyser.fftSize = 256;
-        analyser.smoothingTimeConstant = 0.72;
-        source.connect(analyser);
-
-        streamRef.current = stream;
-        audioCtxRef.current = ctx;
-        analyserRef.current = analyser;
-        freqBufRef.current = new Uint8Array(new ArrayBuffer(analyser.frequencyBinCount));
+        ownsStream = true;
+        connectStream(stream);
       })
       .catch(() => {
         if (!cancelled) {
@@ -114,7 +130,7 @@ export function VoiceWaveformCanvas({
       cancelled = true;
       cleanup();
     };
-  }, [active]);
+  }, [active, externalStream]);
 
   // Continuous flat canvas renderer (zero gradients, zero glows)
   useEffect(() => {

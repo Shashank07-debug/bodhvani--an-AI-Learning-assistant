@@ -107,7 +107,7 @@ export function buildHomePathNodes(params: {
         s.concepts.length > 0
           ? `${s.concepts.length} concept${s.concepts.length === 1 ? "" : "s"}`
           : "In progress",
-      to: "/learn",
+      to: `/interview/${s.id}`,
     });
   }
 

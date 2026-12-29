@@ -13,6 +13,18 @@ import { ProfilePage } from "@/pages/ProfilePage";
 import { SampleInterviewPage } from "@/pages/SampleInterviewPage";
 import { useAppStore } from "@/stores/app-store";
 
+const NewSessionPage = React.lazy(() =>
+  import("@/pages/NewSessionPage").then((m) => ({
+    default: m.NewSessionPage,
+  })),
+);
+
+const LiveInterviewPage = React.lazy(() =>
+  import("@/pages/LiveInterviewPage").then((m) => ({
+    default: m.LiveInterviewPage,
+  })),
+);
+
 const CodebaseExplorerPage = React.lazy(() =>
   import("@/pages/CodebaseExplorerPage").then((m) => ({
     default: m.CodebaseExplorerPage,
@@ -120,6 +132,20 @@ export function App() {
 
             {/* Focus interview layout — hides bottom nav & desktop rail */}
             <Route path="/interview/sample" element={<SampleInterviewPage />} />
+            <Route
+              path="/interview/:sessionId"
+              element={
+                <React.Suspense
+                  fallback={
+                    <p className="min-h-dvh bg-[var(--g-bg)] p-6 text-sm text-[var(--g-ink-muted)]">
+                      Loading…
+                    </p>
+                  }
+                >
+                  <LiveInterviewPage />
+                </React.Suspense>
+              }
+            />
 
             {/* Dev-only mockups (tree-shaken in production builds) */}
             {import.meta.env.DEV && MockupsHubPage && (
@@ -213,16 +239,15 @@ export function App() {
               <Route
                 path="/learn"
                 element={
-                  <GameReadyPage
-                    title="Start a new path"
-                    description="Choose a topic, paste your notes, or upload study material to begin."
-                    accent="blue"
-                    icon="learn"
-                    primaryCtaLabel="Try a practice round"
-                    primaryCtaTo="/interview/sample"
-                    secondaryCtaLabel="Code explorer"
-                    secondaryCtaTo="/codebase"
-                  />
+                  <React.Suspense
+                    fallback={
+                      <p className="py-8 text-sm font-semibold text-[var(--g-ink-muted)]">
+                        Loading…
+                      </p>
+                    }
+                  >
+                    <NewSessionPage />
+                  </React.Suspense>
                 }
               />
               <Route
