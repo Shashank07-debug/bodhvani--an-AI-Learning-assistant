@@ -1,10 +1,15 @@
 import * as React from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { AppShell } from "@/components/layout/AppShell";
-import { ApiProvider } from "@/lib/api-context";
+import { AUTH_EXPIRED_EVENT, ApiProvider } from "@/lib/api-context";
+import { isTokenExpired } from "@/lib/auth";
 import { applyLanguageFont } from "@/lib/languages";
 import { GameReadyPage } from "@/pages/GameReadyPage";
+import { HomePage } from "@/pages/HomePage";
+import { LoginPage } from "@/pages/LoginPage";
+import { OnboardingPage } from "@/pages/OnboardingPage";
+import { ProfilePage } from "@/pages/ProfilePage";
 import { SampleInterviewPage } from "@/pages/SampleInterviewPage";
 import { useAppStore } from "@/stores/app-store";
 
@@ -71,13 +76,48 @@ function ThemeAndScriptSync() {
   return null;
 }
 
+function AuthSessionListener() {
+  const navigate = useNavigate();
+
+  React.useEffect(() => {
+    // Clear expired persisted tokens proactively on startup
+    const state = useAppStore.getState();
+    if (state.token && isTokenExpired(state.token)) {
+      const current = `${window.location.pathname}${window.location.search}`;
+      const returnTo =
+        current === "/" || current.startsWith("/login") ? null : current;
+      state.clearAuth(returnTo, "expired");
+      queryClient.clear();
+    }
+
+    const onExpired = (e: Event) => {
+      const detail = (e as CustomEvent<{ returnTo?: string | null }>).detail;
+      queryClient.clear();
+      const target = detail?.returnTo
+        ? `/login?returnTo=${encodeURIComponent(detail.returnTo)}`
+        : "/login";
+      navigate(target, { replace: true });
+    };
+
+    window.addEventListener(AUTH_EXPIRED_EVENT, onExpired);
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, onExpired);
+  }, [navigate]);
+
+  return null;
+}
+
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <ApiProvider>
         <ThemeAndScriptSync />
         <BrowserRouter>
+          <AuthSessionListener />
           <Routes>
+            {/* Auth & Onboarding (focus arena layouts, zero bottom nav) */}
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/onboarding" element={<OnboardingPage />} />
+
             {/* Focus interview layout — hides bottom nav & desktop rail */}
             <Route path="/interview/sample" element={<SampleInterviewPage />} />
 
@@ -138,22 +178,7 @@ export function App() {
             {/* Main arena shell routes (clean learner copy, zero dev labels, zero fake data) */}
             <Route element={<AppShell />}>
               <Route index element={<Navigate to="/home" replace />} />
-              <Route
-                path="/home"
-                element={
-                  <GameReadyPage
-                    title="Ready to learn?"
-                    description="Pick any topic, explain it aloud in your language, and build your learning path."
-                    accent="blue"
-                    icon="play"
-                    showStarterPath
-                    primaryCtaLabel="Try a practice round"
-                    primaryCtaTo="/interview/sample"
-                    secondaryCtaLabel="Start a new path"
-                    secondaryCtaTo="/learn"
-                  />
-                }
-              />
+              <Route path="/home" element={<HomePage />} />
               <Route
                 path="/revise"
                 element={
@@ -184,21 +209,7 @@ export function App() {
                   />
                 }
               />
-              <Route
-                path="/me"
-                element={
-                  <GameReadyPage
-                    title="Your profile"
-                    description="Sign in to track your streak, XP, badges, and completed topics."
-                    accent="green"
-                    icon="profile"
-                    primaryCtaLabel="Back to home"
-                    primaryCtaTo="/home"
-                    secondaryCtaLabel="Try a practice round"
-                    secondaryCtaTo="/interview/sample"
-                  />
-                }
-              />
+              <Route path="/me" element={<ProfilePage />} />
               <Route
                 path="/learn"
                 element={

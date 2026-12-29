@@ -37,7 +37,24 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // Precache only the lean app shell & icons — NEVER the ~3.5 MB lazy Mermaid/diagram chunks.
         globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+        globIgnores: [
+          "**/mermaid*.js",
+          "**/cytoscape*.js",
+          "**/cynefin*.js",
+          "**/katex*.js",
+          "**/cose-bilkent*.js",
+          "**/d3-scale*.js",
+          "**/dagre*.js",
+          "**/layout-*.js",
+          "**/swimlanes*.js",
+          "**/channel-*.js",
+          "**/chunk-*.js",
+          "**/sizeCapture-*.js",
+          "**/*Diagram*.js",
+          "**/*-definition-*.js",
+        ],
         navigateFallback: "/index.html",
         navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
@@ -47,6 +64,22 @@ export default defineConfig({
               url.pathname.startsWith("/api/") ||
               url.hostname.includes("bodhvani.duckdns.org"),
             handler: "NetworkOnly",
+          },
+          {
+            // Cache lazy Mermaid/diagram assets only after the user actually opens a diagram
+            urlPattern: ({ url }) =>
+              url.pathname.startsWith("/assets/") &&
+              /(mermaid|cytoscape|cynefin|katex|Diagram|definition|dagre|cose-bilkent|swimlanes)/i.test(
+                url.pathname,
+              ),
+            handler: "CacheFirst",
+            options: {
+              cacheName: "bodhvani-diagrams-runtime",
+              expiration: {
+                maxEntries: 60,
+                maxAgeSeconds: 60 * 60 * 24 * 14,
+              },
+            },
           },
         ],
       },

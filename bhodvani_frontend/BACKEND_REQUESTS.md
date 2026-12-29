@@ -46,3 +46,6 @@ Items discovered while integrating against `api-docs.json` and reading the backe
 
 12. **Confirm OpenAPI server URL & CORS origins**
     - `api-docs.json` lists `http://localhost:8089`. Production is `https://bodhvani.duckdns.org` (`VITE_API_URL`), and `SecurityConfig` allows `app.frontend-origin` (dev: `http://localhost:5173`) with headers `Authorization` and `Content-Type` only.
+
+13. **`SecurityConfig.filterChain` defines `CorsConfigurationSource` without `.cors(...)` + single-origin only**
+    - `SecurityConfig.java` exposes a `@Bean CorsConfigurationSource` using `List.of(origin)` (single `FRONTEND_ORIGIN` value, not comma-separated), and `filterChain` omits `.cors(Customizer.withDefaults())` (no `WebMvcConfigurer` found). Verify live cross-origin preflight requests from your deployed frontend origin and local `http://localhost:5173` before demo day.

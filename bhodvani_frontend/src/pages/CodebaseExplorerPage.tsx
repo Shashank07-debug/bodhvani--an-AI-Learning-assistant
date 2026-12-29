@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { Lock } from "lucide-react";
 import {
   CodebaseExplorerView,
@@ -176,11 +177,17 @@ export function CodebaseExplorerPage() {
   };
 
   const signInNotice = !token ? (
-    <div className="flex items-start gap-2.5 border-l-4 border-[var(--g-yellow)] bg-[var(--g-surface)] px-3.5 py-2.5 text-xs font-semibold text-[var(--g-ink-muted)] sm:text-sm">
-      <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--g-yellow-text)]" />
-      <span>
-        Sign in to analyze live GitHub repositories.
-      </span>
+    <div className="flex flex-wrap items-center justify-between gap-2 border-l-4 border-[var(--g-yellow)] bg-[var(--g-surface)] px-3.5 py-2.5 text-xs font-semibold text-[var(--g-ink-muted)] sm:text-sm">
+      <div className="flex items-center gap-2">
+        <Lock className="h-4 w-4 shrink-0 text-[var(--g-yellow-text)]" />
+        <span>Sign in to analyze live GitHub repositories.</span>
+      </div>
+      <Link
+        to="/login?returnTo=/codebase"
+        className="font-extrabold text-[var(--g-blue-text)] underline underline-offset-4"
+      >
+        Sign in
+      </Link>
     </div>
   ) : undefined;
 

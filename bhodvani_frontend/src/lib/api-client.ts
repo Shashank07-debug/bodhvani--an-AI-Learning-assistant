@@ -233,7 +233,7 @@ export function createApiClient(options: ApiClientOptions) {
     },
 
     async sendOtp(email: string): Promise<void> {
-      if (!env.isDev) {
+      if (!import.meta.env.DEV) {
         throw new ApiError({
           status: 404,
           code: "OTP_DISABLED",
@@ -249,7 +249,7 @@ export function createApiClient(options: ApiClientOptions) {
     },
 
     verifyOtp(email: string, code: string): Promise<TokenResponse> {
-      if (!env.isDev) {
+      if (!import.meta.env.DEV) {
         throw new ApiError({
           status: 404,
           code: "OTP_DISABLED",

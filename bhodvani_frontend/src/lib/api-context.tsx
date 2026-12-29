@@ -4,6 +4,8 @@ import { useAppStore } from "@/stores/app-store";
 
 const ApiContext = React.createContext<BodhvaniApiClient | null>(null);
 
+export const AUTH_EXPIRED_EVENT = "bodhvani:auth-expired";
+
 export function ApiProvider({ children }: { children: React.ReactNode }) {
   const client = React.useMemo(
     () =>
@@ -11,7 +13,10 @@ export function ApiProvider({ children }: { children: React.ReactNode }) {
         getToken: () => useAppStore.getState().token,
         onUnauthorized: () => {
           const currentPath = `${window.location.pathname}${window.location.search}`;
-          useAppStore.getState().clearAuth(currentPath === "/" ? null : currentPath);
+          const safeReturn =
+            currentPath === "/" || currentPath.startsWith("/login") ? null : currentPath;
+          useAppStore.getState().clearAuth(safeReturn, "expired");
+          window.dispatchEvent(new CustomEvent(AUTH_EXPIRED_EVENT, { detail: { returnTo: safeReturn } }));
         },
       }),
     [],
