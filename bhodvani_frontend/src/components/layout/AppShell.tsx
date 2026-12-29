@@ -38,7 +38,7 @@ const PRIMARY_NAV: readonly NavItem[] = [
 
 const CREATE_NAV: readonly NavItem[] = [
   { to: "/learn", label: "Start a new path", icon: PlusCircle },
-  { to: "/code", label: "Code explorer", icon: Code2 },
+  { to: "/codebase", label: "Code explorer", icon: Code2 },
 ];
 
 function useOnlineStatus(): boolean {
@@ -291,7 +291,12 @@ export function AppShell() {
           </div>
         )}
 
-        <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 pt-4 pb-24 sm:px-6 sm:pt-6 lg:px-10 lg:pt-8 lg:pb-10">
+        <main
+          className={cn(
+            "mx-auto flex w-full flex-1 flex-col px-4 pt-4 pb-24 sm:px-6 sm:pt-6 lg:px-10 lg:pt-8 lg:pb-10",
+            location.pathname === "/codebase" ? "max-w-5xl" : "max-w-3xl",
+          )}
+        >
           <div ref={mainContentRef} className="flex flex-1 flex-col">
             <Outlet />
           </div>

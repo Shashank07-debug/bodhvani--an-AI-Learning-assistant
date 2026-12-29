@@ -8,6 +8,20 @@ import { GameReadyPage } from "@/pages/GameReadyPage";
 import { SampleInterviewPage } from "@/pages/SampleInterviewPage";
 import { useAppStore } from "@/stores/app-store";
 
+const CodebaseExplorerPage = React.lazy(() =>
+  import("@/pages/CodebaseExplorerPage").then((m) => ({
+    default: m.CodebaseExplorerPage,
+  })),
+);
+
+const DevCodebasePage = import.meta.env.DEV
+  ? React.lazy(() =>
+      import("@/dev/codebase/DevCodebasePage").then((m) => ({
+        default: m.DevCodebasePage,
+      })),
+    )
+  : null;
+
 const MockupsHubPage = import.meta.env.DEV
   ? React.lazy(() =>
       import("@/dev/mockups/MockupsHubPage").then((m) => ({ default: m.MockupsHubPage })),
@@ -103,6 +117,24 @@ export function App() {
               />
             )}
 
+            {/* Dev-only Code explorer sample preview (tree-shaken in production builds) */}
+            {import.meta.env.DEV && DevCodebasePage && (
+              <Route
+                path="/dev/codebase"
+                element={
+                  <React.Suspense
+                    fallback={
+                      <p className="min-h-dvh bg-[var(--g-bg)] p-6 text-sm text-[var(--g-ink-muted)]">
+                        Loading…
+                      </p>
+                    }
+                  >
+                    <DevCodebasePage />
+                  </React.Suspense>
+                }
+              />
+            )}
+
             {/* Main arena shell routes (clean learner copy, zero dev labels, zero fake data) */}
             <Route element={<AppShell />}>
               <Route index element={<Navigate to="/home" replace />} />
@@ -178,25 +210,25 @@ export function App() {
                     primaryCtaLabel="Try a practice round"
                     primaryCtaTo="/interview/sample"
                     secondaryCtaLabel="Code explorer"
-                    secondaryCtaTo="/code"
+                    secondaryCtaTo="/codebase"
                   />
                 }
               />
               <Route
-                path="/code"
+                path="/codebase"
                 element={
-                  <GameReadyPage
-                    title="Code explorer"
-                    description="Explore a public GitHub repository with clear explanations in your language."
-                    accent="green"
-                    icon="code"
-                    primaryCtaLabel="Start a new path"
-                    primaryCtaTo="/learn"
-                    secondaryCtaLabel="Back to home"
-                    secondaryCtaTo="/home"
-                  />
+                  <React.Suspense
+                    fallback={
+                      <p className="py-8 text-sm font-semibold text-[var(--g-ink-muted)]">
+                        Loading…
+                      </p>
+                    }
+                  >
+                    <CodebaseExplorerPage />
+                  </React.Suspense>
                 }
               />
+              <Route path="/code" element={<Navigate to="/codebase" replace />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/home" replace />} />
