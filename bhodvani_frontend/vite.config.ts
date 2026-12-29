@@ -92,6 +92,15 @@ export default defineConfig({
     },
   },
   server: {
+    proxy: {
+      "/api": {
+        target: "https://bodhvani.duckdns.org",
+        changeOrigin: true,
+        configure: (proxy) => {
+          proxy.on("proxyReq", (req) => req.removeHeader("origin"));
+        },
+      },
+    },
     port: 5173,
     strictPort: true,
   },
