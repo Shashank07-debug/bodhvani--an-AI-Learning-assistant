@@ -50,7 +50,7 @@ export const TabsList = React.forwardRef<
   <TabsPrimitive.List
     ref={ref}
     className={cn(
-      "inline-flex w-full items-center gap-1 rounded-2xl border-2 border-[var(--g-border)] bg-[var(--g-surface-muted)] p-1 sm:w-auto",
+      "inline-flex w-full items-center gap-1 rounded-[3px] border border-[var(--g-border)] bg-[var(--g-surface-muted)] p-1 sm:w-auto",
       className,
     )}
     {...props}
@@ -69,10 +69,10 @@ export const TabsTrigger = React.forwardRef<
       ref={ref}
       value={value}
       className={cn(
-        "ui-transition flex min-h-11 flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-xl px-4 text-sm font-bold sm:flex-initial",
+        "ui-transition flex min-h-11 flex-1 cursor-pointer items-center justify-center whitespace-nowrap rounded-[2px] px-4 text-sm font-bold sm:flex-initial",
         isActive
-          ? "border-2 border-[var(--g-border)] bg-[var(--g-surface)] text-[var(--g-ink)]"
-          : "border-2 border-transparent text-[var(--g-ink-muted)] hover:text-[var(--g-ink)]",
+          ? "border border-[var(--g-border-lip)] bg-[var(--g-surface)] text-[var(--g-ink)]"
+          : "border border-transparent text-[var(--g-ink-muted)] hover:text-[var(--g-ink)]",
         className,
       )}
       {...props}

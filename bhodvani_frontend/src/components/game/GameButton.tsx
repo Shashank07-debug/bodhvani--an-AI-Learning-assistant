@@ -17,17 +17,17 @@ export type GameButtonVariant =
   | "ghost";
 
 const variantStyles: Record<GameButtonVariant, string> = {
-  blue: "bg-[var(--g-blue)] text-[var(--g-on-dark-fill)] border-t-[var(--g-blue)] border-x-[var(--g-blue)] border-b-[var(--g-blue-lip)]",
+  blue: "bg-[var(--g-blue)] text-[var(--g-on-dark-fill)] border border-[var(--g-blue)] hover:bg-[#1f4ae6]",
   green:
-    "bg-[var(--g-green)] text-[var(--g-on-bright-fill)] border-t-[var(--g-green)] border-x-[var(--g-green)] border-b-[var(--g-green-lip)]",
+    "bg-[var(--g-green)] text-[var(--g-on-bright-fill)] border border-[var(--g-green)] hover:brightness-95",
   yellow:
-    "bg-[var(--g-yellow)] text-[var(--g-on-bright-fill)] border-t-[var(--g-yellow)] border-x-[var(--g-yellow)] border-b-[var(--g-yellow-lip)]",
+    "bg-[var(--g-yellow)] text-[var(--g-on-bright-fill)] border border-[var(--g-yellow)] hover:brightness-95",
   coral:
-    "bg-[var(--g-coral)] text-[var(--g-on-bright-fill)] border-t-[var(--g-coral)] border-x-[var(--g-coral)] border-b-[var(--g-coral-lip)]",
+    "bg-[var(--g-coral)] text-[var(--g-on-bright-fill)] border border-[var(--g-coral)] hover:brightness-95",
   neutral:
-    "bg-[var(--g-surface)] text-[var(--g-ink)] border-t-[var(--g-border)] border-x-[var(--g-border)] border-b-[var(--g-border-lip)]",
+    "bg-[var(--g-surface)] text-[var(--g-ink)] border border-[var(--g-border-lip)] hover:border-[var(--g-ink)] hover:bg-[var(--g-surface-muted)]",
   ghost:
-    "bg-transparent text-[var(--g-ink-muted)] border-transparent hover:bg-[var(--g-surface-muted)]",
+    "bg-transparent text-[var(--g-ink-muted)] border border-transparent hover:bg-[var(--g-surface-muted)] hover:text-[var(--g-ink)]",
 };
 
 export interface GameButtonProps
@@ -38,7 +38,7 @@ export interface GameButtonProps
 }
 
 /**
- * Chunky flat game button with 100ms GSAP press-down feedback (transform only).
+ * Sharp, slim flat arena button with 100ms GSAP press feedback (transform only).
  * Automatically respects prefers-reduced-motion.
  */
 export const GameButton = forwardRef<HTMLButtonElement, GameButtonProps>(
@@ -72,8 +72,9 @@ export const GameButton = forwardRef<HTMLButtonElement, GameButtonProps>(
     const pressDown = () => {
       if (disabled || !localRef.current || prefersReducedMotion()) return;
       gsap.to(localRef.current, {
-        y: 3,
-        duration: 0.1,
+        y: 1,
+        scale: 0.985,
+        duration: 0.08,
         ease: "power2.out",
         overwrite: "auto",
       });
@@ -83,6 +84,7 @@ export const GameButton = forwardRef<HTMLButtonElement, GameButtonProps>(
       if (!localRef.current || prefersReducedMotion()) return;
       gsap.to(localRef.current, {
         y: 0,
+        scale: 1,
         duration: 0.1,
         ease: "power2.out",
         overwrite: "auto",
@@ -91,14 +93,14 @@ export const GameButton = forwardRef<HTMLButtonElement, GameButtonProps>(
 
     const sizeClass =
       size === "lg"
-        ? "min-h-14 px-6 py-3 text-base rounded-2xl"
+        ? "min-h-12 px-5 py-2.5 text-sm rounded-[3px]"
         : size === "round-lg"
-          ? "h-20 w-20 p-0 rounded-full text-base"
+          ? "h-14 min-w-14 px-5 rounded-[3px] text-sm"
           : size === "icon"
-            ? "h-11 w-11 p-0 rounded-xl"
+            ? "h-11 w-11 p-0 rounded-[3px]"
             : size === "sm"
-              ? "min-h-11 px-3.5 py-2 text-sm rounded-xl"
-              : "min-h-12 px-4 py-2.5 text-sm rounded-2xl";
+              ? "min-h-11 px-3.5 py-2 text-xs rounded-[3px]"
+              : "min-h-11 px-4 py-2 text-sm rounded-[3px]";
 
     return (
       <button
@@ -130,8 +132,7 @@ export const GameButton = forwardRef<HTMLButtonElement, GameButtonProps>(
           onKeyUp?.(e);
         }}
         className={cn(
-          "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 font-bold leading-tight select-none disabled:cursor-not-allowed disabled:opacity-45",
-          variant !== "ghost" && "chunky-press-surface",
+          "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 font-extrabold leading-tight whitespace-nowrap select-none disabled:cursor-not-allowed disabled:opacity-42",
           variantStyles[variant],
           sizeClass,
           fullWidth && "w-full",
@@ -149,13 +150,13 @@ export type LevelNodeKind = "completed" | "current" | "revise" | "locked";
 
 const nodeColors: Record<LevelNodeKind, string> = {
   completed:
-    "bg-[var(--g-green)] text-[var(--g-on-bright-fill)] border-t-[var(--g-green)] border-x-[var(--g-green)] border-b-[var(--g-green-lip)]",
+    "bg-[var(--g-green)] text-[var(--g-on-bright-fill)] border-[var(--g-green)]",
   current:
-    "bg-[var(--g-blue)] text-[var(--g-on-dark-fill)] border-t-[var(--g-blue)] border-x-[var(--g-blue)] border-b-[var(--g-blue-lip)]",
+    "bg-[var(--g-blue)] text-[var(--g-on-dark-fill)] border-[var(--g-yellow)]",
   revise:
-    "bg-[var(--g-coral)] text-[var(--g-on-bright-fill)] border-t-[var(--g-coral)] border-x-[var(--g-coral)] border-b-[var(--g-coral-lip)]",
+    "bg-[var(--g-coral)] text-[var(--g-on-bright-fill)] border-[var(--g-coral)]",
   locked:
-    "bg-[var(--g-locked)] text-[var(--g-locked-icon)] border-t-[var(--g-locked)] border-x-[var(--g-locked)] border-b-[var(--g-locked-lip)]",
+    "bg-[var(--g-locked)] text-[var(--g-locked-icon)] border-[var(--g-border)]",
 };
 
 export interface LevelNodeProps
@@ -165,7 +166,7 @@ export interface LevelNodeProps
 }
 
 /**
- * Large chunky round path node with 100ms GSAP press feedback.
+ * Sharp square arena track node with 100ms GSAP press feedback.
  */
 export const LevelNode = forwardRef<HTMLButtonElement, LevelNodeProps>(
   function LevelNode(
@@ -194,11 +195,21 @@ export const LevelNode = forwardRef<HTMLButtonElement, LevelNodeProps>(
 
     const down = () => {
       if (isLocked || !localRef.current || prefersReducedMotion()) return;
-      gsap.to(localRef.current, { y: 4, duration: 0.1, ease: "power2.out", overwrite: "auto" });
+      gsap.to(localRef.current, {
+        scale: 0.94,
+        duration: 0.08,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
     };
     const up = () => {
       if (!localRef.current || prefersReducedMotion()) return;
-      gsap.to(localRef.current, { y: 0, duration: 0.1, ease: "power2.out", overwrite: "auto" });
+      gsap.to(localRef.current, {
+        scale: 1,
+        duration: 0.12,
+        ease: "power2.out",
+        overwrite: "auto",
+      });
     };
 
     return (
@@ -223,9 +234,9 @@ export const LevelNode = forwardRef<HTMLButtonElement, LevelNodeProps>(
           onPointerCancel?.(e);
         }}
         className={cn(
-          "chunky-node-surface inline-flex shrink-0 items-center justify-center rounded-full font-bold select-none",
+          "inline-flex shrink-0 items-center justify-center rounded-[4px] border-2 font-extrabold select-none",
           isLocked ? "cursor-not-allowed" : "cursor-pointer",
-          size === "lg" ? "h-18 w-18" : "h-15 w-15",
+          size === "lg" ? "h-16 w-16" : "h-13 w-13",
           nodeColors[kind],
           className,
         )}

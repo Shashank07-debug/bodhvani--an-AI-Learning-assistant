@@ -1,59 +1,123 @@
 @import "tailwindcss";
 
 /* -------------------------------------------------------------------------- */
-/* Bodhvani Global Design Tokens — Flat Game System                           */
-/* Light first with matching dark theme. No gradients, glows, glass, stars,   */
-/* or emoji. WCAG AA verified: green/yellow/coral fills pair with #1B1D29.    */
+/* Bodhvani Global Arena Design System                                        */
+/* Dark first with a matching sharp light theme.                              */
+/* Flat solid color blocks, sharp 0–4px corners, heavy expanded Anek type.    */
+/* Zero gradients, glows, glass, stars, emoji, or mascot artwork.             */
+/* WCAG AA verified ink pairings across both themes.                          */
 /* -------------------------------------------------------------------------- */
 
 :root,
-[data-theme="light"] {
-  color-scheme: light;
+[data-theme="dark"] {
+  color-scheme: dark;
 
-  --g-bg: #ffffff;
-  --g-surface: #ffffff;
-  --g-surface-muted: #f2f4f8;
-  --g-border: #dce0eb;
-  --g-border-lip: #c0c6d6;
-  --g-ink: #1b1d29;
-  --g-ink-muted: #505669;
-  --g-path-line: #d4d9e6;
+  --g-bg: #0c0e14;
+  --g-surface: #151822;
+  --g-surface-muted: #1d212e;
+  --g-border: #2b3142;
+  --g-border-lip: #434c66;
+  --g-ink: #f5f7fa;
+  --g-ink-muted: #9ba3b5;
+  --g-path-line: #2f364b;
 
   --g-green: #2fa84f;
-  --g-green-lip: #207938;
-  --g-green-text: #1e7a38;
-  --g-green-soft: #e6f6ea;
+  --g-green-lip: #2fa84f;
+  --g-green-text: #57d679;
+  --g-green-soft: #132b1c;
 
   --g-blue: #2b59ff;
-  --g-blue-lip: #1b3db8;
-  --g-blue-text: #2b59ff;
-  --g-blue-soft: #ebf0ff;
+  --g-blue-lip: #2b59ff;
+  --g-blue-text: #6e8eff;
+  --g-blue-soft: #152042;
 
   --g-yellow: #ffc531;
-  --g-yellow-lip: #c99200;
-  --g-yellow-text: #8a6000;
-  --g-yellow-soft: #fff5d6;
+  --g-yellow-lip: #ffc531;
+  --g-yellow-text: #ffc531;
+  --g-yellow-soft: #2d240c;
 
   --g-coral: #ff6257;
-  --g-coral-lip: #c43c32;
-  --g-coral-text: #b83229;
-  --g-coral-soft: #ffebe9;
+  --g-coral-lip: #ff6257;
+  --g-coral-text: #ff8078;
+  --g-coral-soft: #311615;
 
-  --g-locked: #e5e8f0;
-  --g-locked-lip: #c5cbd8;
-  --g-locked-icon: #596073;
+  --g-locked: #1d212e;
+  --g-locked-lip: #2b3142;
+  --g-locked-icon: #7d869c;
 
   --g-on-dark-fill: #ffffff;
-  --g-on-bright-fill: #1b1d29;
+  --g-on-bright-fill: #0c0e14;
 
-  /* Compatibility aliases for shadcn/ui primitives */
+  /* Compatibility aliases for UI primitives */
   --bg: var(--g-bg);
   --fg: var(--g-ink);
   --fg-muted: var(--g-ink-muted);
   --rule: var(--g-border);
   --rule-strong: var(--g-border-lip);
-  --surface: var(--g-surface-muted);
-  --surface-hover: #e7eaf2;
+  --surface: var(--g-surface);
+  --surface-hover: var(--g-surface-muted);
+  --action: var(--g-blue);
+  --action-hover: #1f4ae6;
+  --action-fg: #ffffff;
+  --action-text: var(--g-blue-text);
+  --action-soft: var(--g-blue-soft);
+  --revisit: var(--g-coral);
+  --revisit-text: var(--g-coral-text);
+  --revisit-soft: var(--g-coral-soft);
+  --mark: var(--g-yellow-soft);
+  --mark-fg: var(--g-ink);
+  --mark-stroke: var(--g-yellow);
+
+  --font-sans-active: "Anek Latin", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --g-bg: #f4f6fa;
+  --g-surface: #ffffff;
+  --g-surface-muted: #e9ecf3;
+  --g-border: #cbd2e0;
+  --g-border-lip: #8c96ad;
+  --g-ink: #0c0e14;
+  --g-ink-muted: #4a5266;
+  --g-path-line: #b8c1d4;
+
+  --g-green: #2fa84f;
+  --g-green-lip: #207938;
+  --g-green-text: #16662a;
+  --g-green-soft: #e2f5e6;
+
+  --g-blue: #2b59ff;
+  --g-blue-lip: #1b3db8;
+  --g-blue-text: #1e42c7;
+  --g-blue-soft: #e6ecff;
+
+  --g-yellow: #ffc531;
+  --g-yellow-lip: #b88500;
+  --g-yellow-text: #7c5400;
+  --g-yellow-soft: #fff3cc;
+
+  --g-coral: #ff6257;
+  --g-coral-lip: #c03930;
+  --g-coral-text: #b2261c;
+  --g-coral-soft: #ffe8e6;
+
+  --g-locked: #dfe4ee;
+  --g-locked-lip: #bcc4d6;
+  --g-locked-icon: #50586e;
+
+  --g-on-dark-fill: #ffffff;
+  --g-on-bright-fill: #0c0e14;
+
+  --bg: var(--g-bg);
+  --fg: var(--g-ink);
+  --fg-muted: var(--g-ink-muted);
+  --rule: var(--g-border);
+  --rule-strong: var(--g-border-lip);
+  --surface: var(--g-surface);
+  --surface-hover: var(--g-surface-muted);
   --action: var(--g-blue);
   --action-hover: #1f4ae6;
   --action-fg: #ffffff;
@@ -64,68 +128,6 @@
   --revisit-soft: var(--g-coral-soft);
   --mark: var(--g-yellow-soft);
   --mark-fg: var(--g-on-bright-fill);
-  --mark-stroke: var(--g-yellow);
-
-  --font-sans-active: "Anek Latin", system-ui, -apple-system, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  --g-bg: #12141d;
-  --g-surface: #1b1f2e;
-  --g-surface-muted: #24293d;
-  --g-border: #313850;
-  --g-border-lip: #090b10;
-  --g-ink: #f2f4f8;
-  --g-ink-muted: #a6aec4;
-  --g-path-line: #2d344a;
-
-  --g-green: #2fa84f;
-  --g-green-lip: #1c6b31;
-  --g-green-text: #56d678;
-  --g-green-soft: #16301f;
-
-  --g-blue: #2b59ff;
-  --g-blue-lip: #173399;
-  --g-blue-text: #5c82ff;
-  --g-blue-soft: #18234c;
-
-  --g-yellow: #ffc531;
-  --g-yellow-lip: #a87b00;
-  --g-yellow-text: #ffc531;
-  --g-yellow-soft: #33290f;
-
-  --g-coral: #ff6257;
-  --g-coral-lip: #ab3229;
-  --g-coral-text: #ff8078;
-  --g-coral-soft: #3a1d1c;
-
-  --g-locked: #272d42;
-  --g-locked-lip: #10131d;
-  --g-locked-icon: #929bb5;
-
-  --g-on-dark-fill: #ffffff;
-  --g-on-bright-fill: #1b1d29;
-
-  --bg: var(--g-bg);
-  --fg: var(--g-ink);
-  --fg-muted: var(--g-ink-muted);
-  --rule: var(--g-border);
-  --rule-strong: #404866;
-  --surface: var(--g-surface);
-  --surface-hover: var(--g-surface-muted);
-  --action: var(--g-blue);
-  --action-hover: #3b66ff;
-  --action-fg: #ffffff;
-  --action-text: var(--g-blue-text);
-  --action-soft: var(--g-blue-soft);
-  --revisit: var(--g-coral);
-  --revisit-text: var(--g-coral-text);
-  --revisit-soft: var(--g-coral-soft);
-  --mark: var(--g-yellow-soft);
-  --mark-fg: var(--g-ink);
   --mark-stroke: var(--g-yellow);
 }
 
@@ -163,7 +165,7 @@ body {
   background-color: var(--g-bg);
   color: var(--g-ink);
   font-family: var(--font-sans-active);
-  line-height: 1.55;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -177,7 +179,7 @@ h2,
 h3 {
   overflow-wrap: break-word;
   min-width: 0;
-  line-height: 1.25;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
@@ -189,7 +191,7 @@ h3 {
 [data-script="indic"] h1,
 [data-script="indic"] h2,
 [data-script="indic"] h3 {
-  line-height: 1.45;
+  line-height: 1.42;
 }
 
 .tabular-nums {
@@ -197,114 +199,24 @@ h3 {
 }
 
 :focus-visible {
-  outline: 3px solid var(--g-blue-text);
+  outline: 2px solid var(--g-yellow);
   outline-offset: 2px;
   transition: none;
+}
+
+[data-theme="light"] :focus-visible {
+  outline-color: var(--g-blue);
 }
 
 .pt-safe {
-  padding-top: max(0.5rem, env(safe-area-inset-top));
+  padding-top: max(0.375rem, env(safe-area-inset-top));
 }
 
 .pb-safe {
-  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
-/* Chunky flat game bevel (solid bottom lip — zero blur, zero glow) */
-.chunky-press-surface {
-  border-style: solid;
-  border-width: 2px 2px 5px 2px;
-  will-change: transform;
-}
-
-.chunky-node-surface {
-  border-style: solid;
-  border-width: 3px 3px 6px 3px;
-  will-change: transform;
-}
-
-/* Solid concept underline rendered via border-bottom so Odia/Tamil/Hindi
-   subscript matras never get crossed or clipped by text-decoration */
-.concept-active {
-  display: inline-block;
-  color: var(--g-ink);
-  font-weight: 800;
-  border-bottom: 3px solid var(--g-blue-text);
-  padding-bottom: 4px;
-  line-height: 1.45;
-  text-decoration: none;
-}
-
-[data-script="indic"] .concept-active {
-  padding-bottom: 7px;
-  line-height: 1.65;
-}
-
-/* Neutral heard underline (interview phase) */
-.heard-underline {
-  border-bottom: 2px solid var(--g-blue-text);
-  padding-bottom: 2px;
-  text-decoration: none;
-}
-
-/* Explicit compositor-only UI transitions */
-.ui-transition {
-  transition:
-    transform 100ms ease-out,
-    background-color 140ms ease,
-    border-color 140ms ease,
-    color 140ms ease,
-    opacity 140ms ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* -------------------------------------------------------------------------- */
-/* Arena Motion Lab Tokens (scoped to /dev/motion — real routes untouched)    */
-/* Dark-first competitive college arena. Sharp corners, flat color blocks,    */
-/* expanded heavy Anek display type. Zero gradients, glows, glass, or stars.  */
-/* -------------------------------------------------------------------------- */
-
-[data-arena="true"] {
-  color-scheme: dark;
-
-  --a-bg: #0c0e14;
-  --a-surface: #151822;
-  --a-surface-2: #1d212e;
-  --a-rule: #2b3142;
-  --a-rule-strong: #434c66;
-
-  --a-ink: #f5f7fa;
-  --a-ink-muted: #9ba3b5;
-  --a-on-bright: #0c0e14;
-
-  --a-blue: #2b59ff;
-  --a-blue-ink: #6e8eff;
-  --a-green: #2fa84f;
-  --a-green-ink: #57d679;
-  --a-yellow: #ffc531;
-  --a-coral: #ff6257;
-
-  background-color: var(--a-bg);
-  color: var(--a-ink);
-  font-family: var(--font-sans-active);
-}
-
-[data-arena="true"] :focus-visible {
-  outline: 2px solid var(--a-yellow);
-  outline-offset: 2px;
-  transition: none;
-}
-
+/* Expanded heavy Anek arena display type */
 .arena-display {
   font-family: var(--font-sans-active);
   font-weight: 800;
@@ -358,4 +270,81 @@ h3 {
 .arena-slim-btn:disabled {
   opacity: 0.42;
   cursor: not-allowed;
+}
+
+/* Solid concept underline rendered via border-bottom so Odia/Tamil/Hindi
+   subscript matras never get crossed or clipped by text-decoration */
+.concept-active {
+  display: inline-block;
+  color: var(--g-ink);
+  font-weight: 800;
+  border-bottom: 3px solid var(--g-blue-text);
+  padding-bottom: 4px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+[data-script="indic"] .concept-active {
+  padding-bottom: 7px;
+  line-height: 1.65;
+}
+
+/* Neutral heard underline (interview phase) */
+.heard-underline {
+  border-bottom: 2px solid var(--g-blue-text);
+  padding-bottom: 2px;
+  text-decoration: none;
+}
+
+/* Explicit compositor-only UI transitions */
+.ui-transition {
+  transition:
+    transform 100ms ease-out,
+    background-color 130ms ease,
+    border-color 130ms ease,
+    color 130ms ease,
+    opacity 130ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Dev-only /dev/motion compatibility aliases */
+[data-arena="true"] {
+  color-scheme: dark;
+
+  --a-bg: #0c0e14;
+  --a-surface: #151822;
+  --a-surface-2: #1d212e;
+  --a-rule: #2b3142;
+  --a-rule-strong: #434c66;
+
+  --a-ink: #f5f7fa;
+  --a-ink-muted: #9ba3b5;
+  --a-on-bright: #0c0e14;
+
+  --a-blue: #2b59ff;
+  --a-blue-ink: #6e8eff;
+  --a-green: #2fa84f;
+  --a-green-ink: #57d679;
+  --a-yellow: #ffc531;
+  --a-coral: #ff6257;
+
+  background-color: var(--a-bg);
+  color: var(--a-ink);
+  font-family: var(--font-sans-active);
+}
+
+[data-arena="true"] :focus-visible {
+  outline: 2px solid var(--a-yellow);
+  outline-offset: 2px;
+  transition: none;
 }

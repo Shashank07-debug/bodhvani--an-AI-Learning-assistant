@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
  * Flat game badge — AA ink text on bright green, yellow, and coral fills.
  */
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1 text-xs font-bold leading-tight",
+  "inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-0.5 text-xs font-extrabold leading-tight",
   {
     variants: {
       variant: {

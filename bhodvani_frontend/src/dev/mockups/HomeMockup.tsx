@@ -11,7 +11,7 @@ import {
   User,
   Zap,
 } from "lucide-react";
-import { BodhvaniMascot } from "@/components/game/BodhvaniMascot";
+import { BodhvaniMascot } from "./BodhvaniMascot";
 import { GameButton, LevelNode } from "@/components/game/GameButton";
 import { WindingPath } from "@/components/game/WindingPath";
 import { cn } from "@/lib/utils";

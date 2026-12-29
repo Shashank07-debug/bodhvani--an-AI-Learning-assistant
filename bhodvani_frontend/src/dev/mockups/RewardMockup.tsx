@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { Award, Check, Flame, Play, RotateCcw, Zap } from "lucide-react";
-import { BodhvaniMascot } from "@/components/game/BodhvaniMascot";
+import { BodhvaniMascot } from "./BodhvaniMascot";
 import { GameButton } from "@/components/game/GameButton";
 import {
   type GameMockupCopy,

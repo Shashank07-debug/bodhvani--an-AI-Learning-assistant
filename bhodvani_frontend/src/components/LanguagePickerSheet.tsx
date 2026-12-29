@@ -21,15 +21,15 @@ export function LanguagePickerSheet({
   onOpenChange,
   value,
   onSelect,
-  description = "Loads only the selected Anek script font.",
+  description = "Choose a language for questions, prompts, and voice.",
 }: LanguagePickerSheetProps) {
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent>
-        <SheetTitle>Language</SheetTitle>
+        <SheetTitle className="arena-display text-lg">Language</SheetTitle>
         <SheetDescription>{description}</SheetDescription>
 
-        <ul className="mt-4 divide-y divide-rule border-y border-rule">
+        <ul className="mt-4 divide-y divide-[var(--g-border)] border-y border-[var(--g-border)]">
           {LANGUAGES.map((lang) => {
             const active = lang.code === value;
             return (
@@ -41,24 +41,27 @@ export function LanguagePickerSheet({
                     onOpenChange(false);
                   }}
                   className={cn(
-                    "ui-transition flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 px-2 py-2.5 text-left",
-                    active ? "bg-action-soft text-fg" : "hover:bg-surface",
+                    "ui-transition flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 px-2.5 py-2.5 text-left",
+                    active
+                      ? "border-l-[3px] border-[var(--g-yellow)] bg-[var(--g-surface-muted)] text-[var(--g-ink)]"
+                      : "border-l-[3px] border-transparent hover:bg-[var(--g-surface-muted)]",
                   )}
                 >
                   <div className="min-w-0">
                     <p
                       className={cn(
-                        "text-base leading-snug",
-                        active ? "font-semibold text-fg" : "font-medium text-fg",
+                        "text-base leading-snug text-[var(--g-ink)]",
+                        active ? "font-extrabold" : "font-semibold",
                       )}
                     >
                       {lang.nativeName}
                     </p>
-                    <p className="text-xs text-fg-muted">{lang.englishName}</p>
+                    <p className="text-xs text-[var(--g-ink-muted)]">{lang.englishName}</p>
                   </div>
                   {active && (
                     <Check
-                      className="h-4.5 w-4.5 shrink-0 text-action-text"
+                      className="h-4.5 w-4.5 shrink-0 text-[var(--g-blue-text)]"
+                      strokeWidth={2.75}
                       aria-hidden="true"
                     />
                   )}

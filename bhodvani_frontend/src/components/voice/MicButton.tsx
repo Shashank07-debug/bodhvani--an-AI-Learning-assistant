@@ -30,10 +30,7 @@ export interface VoiceWaveLineProps {
 }
 
 /**
- * Signature motion primitive:
- * During `listening`, bars animate using transform: scaleY only.
- * On `processing` or `settled`, bars collapse into a single flat 2px neutral
- * ballpoint-blue underline representing "heard" (never understood/revisit).
+ * Compact flat arena waveform strip.
  */
 export function VoiceWaveLine({ state, settled = false, className }: VoiceWaveLineProps) {
   const showWave = state === "listening";
@@ -45,7 +42,6 @@ export function VoiceWaveLine({ state, settled = false, className }: VoiceWaveLi
       className={cn("relative flex h-6 w-full max-w-xs items-end", className)}
       aria-hidden="true"
     >
-      {/* Live waveform bars */}
       <div
         className={cn(
           "flex h-full w-full items-end gap-1 transition-opacity duration-200",
@@ -61,19 +57,15 @@ export function VoiceWaveLine({ state, settled = false, className }: VoiceWaveLi
                 "--bar-delay": bar.delay,
               } as React.CSSProperties
             }
-            className={cn(
-              "wave-bar h-full flex-1 rounded-full bg-action-text",
-              showWave && "wave-bar-live",
-            )}
+            className="h-full flex-1 bg-[var(--g-blue)]"
           />
         ))}
       </div>
 
-      {/* Settled neutral ballpoint-blue underline ("heard") */}
       <span
         className={cn(
-          "settled-line absolute right-0 bottom-0.5 left-0 h-0.5",
-          isError ? "bg-revisit" : "bg-action-text",
+          "absolute right-0 bottom-0.5 left-0 h-0.5 origin-left transition-transform duration-150",
+          isError ? "bg-[var(--g-coral)]" : "bg-[var(--g-blue-text)]",
           showLine || isError ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0",
           state === "processing" && "opacity-60",
         )}
@@ -98,7 +90,7 @@ export interface MicButtonProps {
 }
 
 /**
- * Primary thumb-reach microphone control (64x64px).
+ * Primary thumb-reach sharp arena microphone control (min 56x56px).
  * Strictly tap to start, tap to stop — no hold gesture.
  */
 export function MicButton({
@@ -120,12 +112,12 @@ export function MicButton({
 
   const visualClass =
     state === "listening"
-      ? "bg-fg text-bg hover:opacity-90"
+      ? "border border-[var(--g-coral)] bg-[var(--g-coral)] text-[var(--g-on-bright-fill)]"
       : state === "processing"
-        ? "border border-rule-strong bg-surface text-fg-muted"
+        ? "border border-[var(--g-border-lip)] bg-[var(--g-surface)] text-[var(--g-ink-muted)]"
         : state === "error"
-          ? "border-2 border-revisit bg-revisit-soft text-revisit-text hover:opacity-90"
-          : "bg-action text-action-fg hover:bg-action-hover";
+          ? "border border-[var(--g-coral)] bg-[var(--g-coral-soft)] text-[var(--g-coral-text)]"
+          : "border border-[var(--g-blue)] bg-[var(--g-blue)] text-[var(--g-on-dark-fill)] hover:bg-[#1f4ae6]";
 
   return (
     <button
@@ -135,19 +127,19 @@ export function MicButton({
       aria-label={ariaLabel}
       aria-pressed={state === "listening"}
       className={cn(
-        "ui-transition inline-flex h-16 w-16 shrink-0 cursor-pointer items-center justify-center rounded-full disabled:cursor-not-allowed disabled:opacity-70",
+        "ui-transition inline-flex h-14 min-w-14 shrink-0 cursor-pointer items-center justify-center rounded-[3px] px-4 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60",
         visualClass,
         className,
       )}
     >
       {state === "listening" ? (
-        <Square className="h-6 w-6 fill-current" strokeWidth={2} />
+        <Square className="h-5 w-5 fill-current" strokeWidth={2.2} />
       ) : state === "processing" ? (
-        <Loader2 className="h-6 w-6 animate-spin" strokeWidth={2} />
+        <Loader2 className="h-5 w-5 animate-spin" strokeWidth={2.2} />
       ) : state === "error" ? (
-        <AlertCircle className="h-6 w-6" strokeWidth={2} />
+        <AlertCircle className="h-5 w-5" strokeWidth={2.2} />
       ) : (
-        <Mic className="h-6 w-6" strokeWidth={2} />
+        <Mic className="h-5.5 w-5.5" strokeWidth={2.2} />
       )}
     </button>
   );

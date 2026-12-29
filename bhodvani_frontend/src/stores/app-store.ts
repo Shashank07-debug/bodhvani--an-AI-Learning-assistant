@@ -24,7 +24,7 @@ interface AppState {
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
-      theme: "light",
+      theme: "dark",
       language: "en-IN",
       soundEnabled: false,
       hapticsEnabled: false,

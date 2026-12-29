@@ -16,9 +16,9 @@ export const Switch = React.forwardRef<
   >
     <span
       aria-hidden="true"
-      className="pointer-events-none flex h-7 w-12 items-center rounded-full border border-rule-strong bg-surface p-0.5 transition-colors [[data-state=checked]>&]:border-action [[data-state=checked]>&]:bg-action"
+      className="pointer-events-none flex h-7 w-12 items-center rounded-[3px] border border-rule-strong bg-surface p-0.5 transition-colors [[data-state=checked]>&]:border-action [[data-state=checked]>&]:bg-action"
     >
-      <SwitchPrimitive.Thumb className="pointer-events-none block h-5.5 w-5.5 rounded-full bg-fg-muted transition-transform data-[state=checked]:translate-x-5 data-[state=checked]:bg-action-fg data-[state=unchecked]:translate-x-0" />
+      <SwitchPrimitive.Thumb className="pointer-events-none block h-5.5 w-5.5 rounded-[2px] bg-fg-muted transition-transform data-[state=checked]:translate-x-5 data-[state=checked]:bg-action-fg data-[state=unchecked]:translate-x-0" />
     </span>
   </SwitchPrimitive.Root>
 ));

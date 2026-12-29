@@ -14,9 +14,9 @@ export default defineConfig({
       manifest: {
         name: "Bodhvani",
         short_name: "Bodhvani",
-        description: "Voice-first AI tutor for Indian learners. Light up your sky.",
-        theme_color: "#FFFFFF",
-        background_color: "#FFFFFF",
+        description: "Voice-first Socratic learning in 11 Indian languages.",
+        theme_color: "#0C0E14",
+        background_color: "#0C0E14",
         display: "standalone",
         orientation: "portrait-primary",
         start_url: "/",

@@ -67,13 +67,17 @@ export function App() {
             {/* Focus interview layout — hides bottom nav & desktop rail */}
             <Route path="/interview/sample" element={<SampleInterviewPage />} />
 
-            {/* Dev-only game mockups (completely tree-shaken in production builds) */}
+            {/* Dev-only mockups (tree-shaken in production builds) */}
             {import.meta.env.DEV && MockupsHubPage && (
               <Route
                 path="/dev/mockups"
                 element={
                   <React.Suspense
-                    fallback={<p className="p-6 text-sm text-[var(--g-ink-muted)]">Loading…</p>}
+                    fallback={
+                      <p className="min-h-dvh bg-[var(--g-bg)] p-6 text-sm text-[var(--g-ink-muted)]">
+                        Loading…
+                      </p>
+                    }
                   >
                     <MockupsHubPage />
                   </React.Suspense>
@@ -87,7 +91,11 @@ export function App() {
                 path="/dev/motion"
                 element={
                   <React.Suspense
-                    fallback={<p className="min-h-dvh bg-[#0c0e14] p-6 text-sm text-[#9ba3b5]">Loading…</p>}
+                    fallback={
+                      <p className="min-h-dvh bg-[#0c0e14] p-6 text-sm text-[#9ba3b5]">
+                        Loading…
+                      </p>
+                    }
                   >
                     <MotionLabPage />
                   </React.Suspense>
@@ -95,7 +103,7 @@ export function App() {
               />
             )}
 
-            {/* Main game shell routes (clean learner copy, zero dev labels, zero fake data) */}
+            {/* Main arena shell routes (clean learner copy, zero dev labels, zero fake data) */}
             <Route element={<AppShell />}>
               <Route index element={<Navigate to="/home" replace />} />
               <Route
@@ -104,7 +112,8 @@ export function App() {
                   <GameReadyPage
                     title="Ready to learn?"
                     description="Pick any topic, explain it aloud in your language, and build your learning path."
-                    mascotState="idle"
+                    accent="blue"
+                    icon="play"
                     showStarterPath
                     primaryCtaLabel="Try a practice round"
                     primaryCtaTo="/interview/sample"
@@ -119,7 +128,8 @@ export function App() {
                   <GameReadyPage
                     title="Revision"
                     description="No concepts are due right now. Finish a topic to unlock spaced review quests."
-                    mascotState="thinking"
+                    accent="coral"
+                    icon="revise"
                     primaryCtaLabel="Back to home"
                     primaryCtaTo="/home"
                     secondaryCtaLabel="Start a new path"
@@ -133,7 +143,8 @@ export function App() {
                   <GameReadyPage
                     title="Teach it back"
                     description="Flip the roles and explain a topic to Bodhvani in your own words."
-                    mascotState="teaching"
+                    accent="yellow"
+                    icon="teach"
                     primaryCtaLabel="Start a new path"
                     primaryCtaTo="/learn"
                     secondaryCtaLabel="Back to home"
@@ -147,7 +158,8 @@ export function App() {
                   <GameReadyPage
                     title="Your profile"
                     description="Sign in to track your streak, XP, badges, and completed topics."
-                    mascotState="celebrating"
+                    accent="green"
+                    icon="profile"
                     primaryCtaLabel="Back to home"
                     primaryCtaTo="/home"
                     secondaryCtaLabel="Try a practice round"
@@ -161,7 +173,8 @@ export function App() {
                   <GameReadyPage
                     title="Start a new path"
                     description="Choose a topic, paste your notes, or upload study material to begin."
-                    mascotState="idle"
+                    accent="blue"
+                    icon="learn"
                     primaryCtaLabel="Try a practice round"
                     primaryCtaTo="/interview/sample"
                     secondaryCtaLabel="Code explorer"
@@ -175,7 +188,8 @@ export function App() {
                   <GameReadyPage
                     title="Code explorer"
                     description="Explore a public GitHub repository with clear explanations in your language."
-                    mascotState="thinking"
+                    accent="green"
+                    icon="code"
                     primaryCtaLabel="Start a new path"
                     primaryCtaTo="/learn"
                     secondaryCtaLabel="Back to home"

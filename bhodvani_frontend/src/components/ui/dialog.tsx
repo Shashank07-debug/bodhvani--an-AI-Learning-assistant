@@ -14,7 +14,7 @@ export const DialogOverlay = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <DialogPrimitive.Overlay
     ref={ref}
-    className={cn("fixed inset-0 z-50 bg-fg/45", className)}
+    className={cn("fixed inset-0 z-50 bg-[#0c0e14]/70", className)}
     {...props}
   />
 ));
@@ -29,7 +29,7 @@ export const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-xl border border-rule-strong bg-bg p-6 text-fg",
+        "fixed top-1/2 left-1/2 z-50 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-[4px] border-2 border-[var(--g-border-lip)] bg-[var(--g-surface)] p-5 text-[var(--g-ink)] sm:p-6",
         className,
       )}
       {...props}
@@ -37,7 +37,7 @@ export const DialogContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Close dialog"
-        className="ui-transition absolute top-3 right-3 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-fg-muted hover:bg-surface hover:text-fg"
+        className="ui-transition absolute top-3 right-3 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-[3px] text-[var(--g-ink-muted)] hover:bg-[var(--g-surface-muted)] hover:text-[var(--g-ink)]"
       >
         <X className="h-5 w-5" />
       </DialogPrimitive.Close>
